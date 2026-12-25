@@ -1,31 +1,41 @@
 
 #include <iostream>
-#include <string>
+#include "platform.hpp"
 
 namespace ZOS {
 
-    class SystemCore {
-    public:
-        void start() {
-            std::cout << "\n";
-            std::cout << "================================\n";
-            std::cout << "       ZOS SYSTEM CORE\n";
-            std::cout << "================================\n";
+class SystemCore {
+public:
 
-            std::cout << "ZOS Version : 0.1.0\n";
-            std::cout << "Architecture: x86_64\n";
-            std::cout << "Core Status : Running\n";
-            std::cout << "Platform    : Hybrid OS\n";
+    void start() {
 
-            std::cout << "================================\n";
-            std::cout << "Welcome to ZOS!\n";
-        }
-    };
+        std::cout << "\n";
+        std::cout << "================================\n";
+        std::cout << "          ZOS CORE\n";
+        std::cout << "================================\n";
+
+        std::cout << "Version      : 0.2.0\n";
+        std::cout << "Architecture : "
+                  << Platform::ARCH << "\n";
+
+        std::cout << "Host OS      : "
+                  << Platform::OS << "\n";
+
+        std::cout << "Core Status  : Running\n";
+
+        std::cout << "================================\n";
+        std::cout << "Welcome to ZOS!\n";
+        std::cout << "One OS. All Apps.\n";
+
+    }
+};
 
 }
 
 int main() {
+
     ZOS::SystemCore core;
+
     core.start();
 
     return 0;
