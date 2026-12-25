@@ -1,0 +1,45 @@
+# ZOS Build Files
+build/
+dist/
+out/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.bin
+*.iso
+*.img
+
+# Temporary Files
+*.tmp
+*.log
+*.cache
+*.bak
+*.swp
+
+# IDE Files
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Downloaded Dependencies
+vendor/
+node_modules/
