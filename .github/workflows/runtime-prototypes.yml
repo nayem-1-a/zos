@@ -1,0 +1,46 @@
+name: Compatibility runtime prototypes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/probe-compat-runtimes.py"
+      - "scripts/test-waydroid-apk.sh"
+      - "scripts/test-waydroid-apk.sh"
+      - "tests/runtime-fixtures/**"
+      - "docs/runtime-feasibility.md"
+      - ".github/workflows/runtime-prototypes.yml"
+  pull_request:
+    paths:
+      - "scripts/probe-compat-runtimes.py"
+      - "tests/runtime-fixtures/**"
+      - "docs/runtime-feasibility.md"
+      - ".github/workflows/runtime-prototypes.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  wine-console-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Wine and MinGW
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install --yes wine wine64 gcc-mingw-w64-x86-64
+      - name: Compile Windows PE fixture
+        run: x86_64-w64-mingw32-gcc tests/runtime-fixtures/wine-hello.c -o /tmp/zos-wine-hello.exe
+      - name: Execute fixture through Wine
+        run: |
+          WINEDEBUG=-all wine /tmp/zos-wine-hello.exe | tee /tmp/wine-output.txt
+          grep -F "ZOS Wine fixture OK" /tmp/wine-output.txt
+      - name: Report Waydroid prerequisites
+        run: python3 scripts/probe-compat-runtimes.py

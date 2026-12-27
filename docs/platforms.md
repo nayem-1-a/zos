@@ -1,7 +1,7 @@
 # ZOS — Platform Architecture
 
 **Project:** ZOS  
-**Current prototype:** 0.3.0  
+**Current prototype:** 0.5  
 **Targets:** Desktop and Mobile
 
 ## 1. Project Goal
@@ -10,81 +10,58 @@ ZOS aims to provide a unified operating-system ecosystem across desktop and mobi
 
 ## 2. Desktop Target
 
-Target devices:
-- Desktop computers and laptops
-- x86_64 and ARM64 hardware
-
-Planned foundation:
-- Linux kernel
-- ZOS desktop environment
-- Hardware abstraction layer
-- Application compatibility integrations
+The first desktop image is based on Debian 13 (Trixie), x86_64, with Xfce and an X11 session. It reuses the Linux kernel and Debian's device drivers and package infrastructure. The ZOS graphical milestone adds freedesktop launch entries for the file manager, terminal, and application launcher. It is not a custom compositor or kernel.
 
 ## 3. Mobile Target
 
-Target devices:
-- Smartphones and tablets
-- Primarily ARM64 hardware
+The first mobile feasibility target is the Android Emulator Pixel 2 profile with Android 15 / API 35 and an ARM64-v8a system image. The repository contains an Android Activity prototype and a C++17 JNI library to test the shared native-code boundary.
 
-Research direction:
-- Android-compatible Linux kernel environment
-- ZOS mobile interface
-- Touchscreen and mobile hardware integration
-
-Mobile support is not implemented in the current prototype.
+This is an Android application running inside Android, not a ZOS mobile operating system. No physical phone bootloader, kernel, radio, camera, or vendor driver is modified. Physical-device support remains unvalidated.
 
 ## 4. Shared Components
 
-Desktop and mobile are intended to share:
-- ZOS Core libraries and stable APIs
-- System service interfaces
-- Security architecture
-- Application metadata
-- Package-management concepts
-- Developer tools
+Desktop and mobile may share:
+- Portable C++17 libraries and stable APIs.
+- Application metadata schemas.
+- Serialization and validation code.
+- Platform-neutral service interfaces.
 
-Shared interfaces must not assume that desktop and mobile have identical hardware, permissions, or lifecycle rules.
+They cannot assume identical:
+- Process and application lifecycles.
+- Permission and identity models.
+- Graphics, input, and windowing APIs.
+- Device drivers, radio, power, and sensor interfaces.
+- Package signing and update mechanisms.
 
 ## 5. Application Compatibility Strategy
 
-### Desktop
-- Native Linux applications are the first practical integration target.
-- Windows applications may be evaluated through Wine/Proton, subject to compatibility and licensing constraints.
-- Android applications may be evaluated through Waydroid or another supported container/runtime approach.
+### Linux
+Native Linux applications are the first integration target. Debian APT/dpkg remains responsible for the base system; Flatpak is being evaluated for optional sandboxed desktop apps.
 
-### Mobile
-- Android application compatibility is the primary research direction.
-- Native ZOS applications will use shared ZOS APIs.
-- Desktop application formats are not assumed to be portable to mobile.
+### Windows
+Wine/Proton are optional candidates. A tiny Windows PE console fixture is used to test Wine in CI; that does not certify arbitrary Windows applications. See [runtime feasibility](runtime-feasibility.md).
 
-Apple platform compatibility is a separate legal and technical research topic. ZOS does not claim to run Apple `.app` packages.
+### Android
+The mobile Android Activity validates an app shell and native C++ library. Waydroid is a separate Linux-host integration candidate; its binder, Wayland, image, and container prerequisites must be met before an isolated APK launch test.
+
+### Apple
+macOS/iOS compatibility remains research-only. ZOS makes no claim to run Apple application bundles.
 
 ## 6. CPU Architecture
 
-Initial targets:
-- x86_64
-- ARM64
-
-Each architecture will require its own boot, kernel, driver, and release validation. The current C++ prototype only reports the host architecture; it does not provide architecture-specific kernels or drivers.
+The first desktop image targets x86_64. The mobile emulator app builds ARM64-v8a and x86_64 native libraries. This does not establish support for all ARM64 phones or boards; each boot chain, kernel, driver set, and release needs separate validation.
 
 ## 7. Development Priorities
 
-1. Keep the shared core portable and tested.
-2. Establish a reproducible Linux desktop build.
-3. Prototype a bootable Linux-based image in an isolated virtual machine.
-4. Develop and validate a separate mobile feasibility prototype.
-5. Integrate compatibility runtimes individually, with security boundaries.
+1. Keep the shared C++ prototype portable and tested.
+2. Verify the Debian-based desktop image and Xfce session.
+3. Validate the Android emulator app on the named ARM64 reference target.
+4. Test Wine with a small isolated fixture and document per-app limitations.
+5. Run a Waydroid container and APK test on a supported Linux/Wayland host.
+6. Expand hardware, security, and release testing only with reproducible evidence.
 
-## 8. Current Prototype Status
+## 8. Current Status
 
-The current C++17 repository is a host-side prototype. It provides hardware metadata detection, system status, application registration, runtime capability reporting, a command shell, and an in-memory service lifecycle model.
-
-It is not a bootable operating system and does not currently provide a kernel, device drivers, process supervisor, real service manager, graphical window manager, package manager, installer, sandbox, Android runtime, Windows runtime, Apple runtime, or mobile interface.
-
-The CI workflow builds and tests the C++ prototype on Ubuntu, Windows, and macOS. Passing those builds validates host-side source portability only; it does not validate booting ZOS on those operating systems or hardware.
-
-## 9. Long-Term Vision
-
-One coherent ecosystem for desktop and mobile computing, built through independently testable platform integrations.
+The C++17 code remains a host-side prototype. The desktop image and Android app have separate build workflows. Wine's small console test is a narrow compatibility proof; Waydroid and physical mobile OS boot remain unverified.
 
 **ZOS — One OS. All Apps. One Ecosystem.**

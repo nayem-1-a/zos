@@ -55,6 +55,13 @@ See [the live-image build and QEMU test guide](docs/bootable-image.md) and [ADR 
 
 The package fixture tool is restricted to a dedicated directory under the system temporary directory. It is not a production package manager and does not modify APT/dpkg.
 
+## Mobile and compatibility feasibility
+
+- [Android ARM64 emulator prototype](docs/mobile-feasibility.md)
+- [Wine/Proton and Waydroid evaluation](docs/runtime-feasibility.md)
+
+The Android prototype is an app running inside Android, not a bootable ZOS mobile OS. Wine and Waydroid support must be validated independently for each host and application.
+
 ## Project layout
 
 - `src/core`: ZOS core application and platform definitions
