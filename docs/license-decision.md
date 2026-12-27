@@ -1,31 +1,31 @@
 # ZOS License Decision
 
-**Status:** Pending project-owner approval  
-**Current repository license:** Not yet confirmed by this decision record
+**Decision:** GNU General Public License v2.0 or any later version  
+**SPDX identifier:** `GPL-2.0-or-later`  
+**Status:** Selected for original ZOS code
 
-## Recommended candidate
+## Why this license
 
-Apache License 2.0 is a reasonable candidate for a new, permissively licensed project that wants broad reuse, including commercial use, while providing an express patent license and patent-termination terms.
+ZOS is intended to be an open, community-developed operating-system project. GPL-2.0-or-later allows people to use, study, modify, and redistribute covered code while requiring distributed modified/derivative versions of covered work to preserve the license and applicable source-code obligations.
 
-Official text and guidance: https://www.apache.org/licenses/LICENSE-2.0
+The choice is also compatible with the licensing direction of a Linux-based system. The Linux kernel itself is licensed GPL-2.0-only; see the Linux kernel's official licensing rules: https://www.kernel.org/doc/html/latest/process/license-rules.html
 
-## Before applying a license
+Important clarification: merely running independent user-space software on Linux does not automatically require that software to use GPL. GPL-2.0-or-later is the ZOS project's selected license for its own original code, not a claim that the kernel forces every ZOS component to use it.
 
-The project owner should confirm:
-1. They own or have permission to license every original contribution.
-2. Existing files do not contain incompatible license notices or third-party code.
-3. Dependencies and copied examples have been inventoried.
-4. Contributor expectations and any future contribution agreement are clear.
-5. The project owner approves the final license choice.
+## Scope and third-party components
 
-## Alternatives to compare
+- The root `LICENSE` file contains the complete GPL-2.0-or-later terms for original ZOS code, unless a file has a different explicit notice.
+- Linux kernel source and any other third-party component keep their own copyright notices and licenses.
+- Do not copy code from another project into ZOS until its license and compatibility have been reviewed.
+- A future ZOS distribution must include required third-party notices and comply with the corresponding source-code and redistribution obligations.
+- The current CMake build declares no external library dependencies. This is only a review of the current prototype; future dependencies and imported code must be checked individually.
 
-- **MIT:** shorter and permissive, but does not contain Apache 2.0's express patent-license provisions.
-- **GPL-3.0:** copyleft; distribution of covered derivative works has source-sharing obligations.
-- **Apache-2.0:** permissive with express patent terms and notice requirements.
+## Contributor terms
 
-## Decision
+Contributors retain copyright in their own contributions. By submitting a contribution intended for inclusion in ZOS, contributors agree that their contribution is offered to the project under GPL-2.0-or-later, unless a different written agreement is made with the project maintainers. Contributors must have the right to submit the code and must identify third-party material and its license.
 
-Do not add a `LICENSE` file or describe ZOS as Apache-2.0-licensed until the project owner explicitly approves the choice and the repository's existing code and dependencies have been checked.
+## Future review
 
-This file is a planning record, not legal advice.
+Review the licensing of each new runtime, kernel integration, driver, library, application framework, and bundled binary before redistribution. If ZOS later adopts components with different licenses, document their boundaries and notices rather than assuming the repository-level license overrides them.
+
+This decision record is project documentation, not legal advice.
