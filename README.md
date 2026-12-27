@@ -1,5 +1,6 @@
-# zos
-ZOS (Universal Operating System) is an ambitious hybrid OS project designed to bring Android, Windows, Linux, and potentially Apple platform applications into one unified ecosystem.
+# ZOS
+
+ZOS (Universal Operating System) is an ambitious hybrid OS project exploring a unified application and computing experience across desktop and mobile devices.
 
 ## Current status
 
@@ -11,9 +12,7 @@ The repository contains an early C++17 ZOS desktop prototype. It provides:
 - Runtime capability reporting
 - An interactive desktop shell
 
-ZOS is not a bootable operating system yet. Windows, Android, and Apple runtime
-support is represented explicitly, but not implemented as host compatibility
-runtimes.
+ZOS is **not a bootable operating system yet**. Windows, Android, and Apple runtime support is represented explicitly as capability/status information; these are not currently implemented host compatibility runtimes.
 
 ## Build
 
@@ -46,10 +45,29 @@ ctest --test-dir build --output-on-failure
 - `src/core`: ZOS core application and platform definitions
 - `src/hal`: hardware abstraction layer
 - `tests`: C++ tests
-- `docs`: architecture, platform, and vision documents
+- `docs`: architecture, platform, vision, and collaboration documents
+
+## Collaboration
+
+ZOS welcomes focused, reviewable contributions. Start with:
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [System architecture](docs/architecture.md)
+- [Platform strategy](docs/platforms.md)
+- [Collaboration roadmap](docs/collaboration-roadmap.md)
+- [Google technology evaluation strategy](docs/google-technology-strategy.md)
+- [License decision record](docs/license-decision.md)
+
+ZOS is an independent project. References to Google projects describe technologies being evaluated; they do not imply Google sponsorship, endorsement, or participation.
 
 ## Roadmap
 
-The implementation priorities are shared core services, a bootable Linux-based
-foundation, desktop and mobile prototypes, compatibility runtimes, and a unified
-application ecosystem.
+The implementation priorities are:
+1. Maintain a reproducible and tested core prototype.
+2. Validate a Linux-based desktop foundation.
+3. Develop a mobile feasibility prototype.
+4. Evaluate application compatibility runtimes individually.
+5. Build a sustainable open-source contributor community.
+
+**ZOS — One OS. All Apps. One Ecosystem.**
