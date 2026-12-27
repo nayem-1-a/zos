@@ -2,6 +2,7 @@ name: Live image
 
 on:
   push:
+    branches: [main]
     paths:
       - "config/**"
       - "scripts/build-live-image.sh"
@@ -19,6 +20,10 @@ on:
       - ".github/workflows/live-image.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -30,12 +35,12 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Install image build and test tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes live-build xorriso squashfs-tools qemu-system-x86
+          sudo apt-get install --yes live-build xorriso squashfs-tools qemu-system-x86 debian-archive-keyring
 
       - name: Build clean ZOS live image
         run: bash scripts/build-live-image.sh

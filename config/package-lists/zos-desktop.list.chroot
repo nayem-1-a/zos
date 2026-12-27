@@ -1,8 +1,11 @@
 # ZOS desktop session. Keep the source restricted to Debian's main component.
 xserver-xorg
 xfce4
+xfce4-appfinder
 xfce4-terminal
+xfwm4
 thunar
+libgtk-3-bin
 dbus-x11
 lightdm
 network-manager

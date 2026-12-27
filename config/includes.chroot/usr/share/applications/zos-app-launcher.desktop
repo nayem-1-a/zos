@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ZOS Application Launcher
+Comment=Browse and launch installed desktop applications
+Exec=xfce4-appfinder
+Icon=org.xfce.appfinder
+Terminal=false
+Categories=System;
+StartupNotify=true

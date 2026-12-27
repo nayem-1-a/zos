@@ -1,0 +1,45 @@
+name: Desktop and package prototypes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "config/includes.chroot/usr/share/applications/**"
+      - "docs/desktop-shell.md"
+      - "docs/package-management.md"
+      - "tools/zos_pkg.py"
+      - "tests/test_desktop_entries.py"
+      - "tests/test_zos_pkg.py"
+      - ".github/workflows/desktop-package-tests.yml"
+  pull_request:
+    paths:
+      - "config/includes.chroot/usr/share/applications/**"
+      - "docs/desktop-shell.md"
+      - "docs/package-management.md"
+      - "tools/zos_pkg.py"
+      - "tests/test_desktop_entries.py"
+      - "tests/test_zos_pkg.py"
+      - ".github/workflows/desktop-package-tests.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  desktop-and-package-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes python3 openssl
+      - name: Validate ZOS desktop entries
+        run: python3 -m unittest discover -s tests -p 'test_desktop_entries.py' -v
+      - name: Validate fixture package manager
+        run: python3 -m unittest discover -s tests -p 'test_zos_pkg.py' -v
