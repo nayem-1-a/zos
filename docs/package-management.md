@@ -23,6 +23,7 @@ Flatpak is a candidate for optional sandboxed desktop applications. It offers ap
 - The install root is a required explicit directory argument and is restricted to a dedicated child directory of the system temporary directory. It cannot target host system paths or the host package database.
 - The prototype runs as the invoking user and never silently elevates privileges.
 - A new version is unpacked into a temporary staging directory and published only after all archive paths and hashes validate.
+- Fixture payloads are capped at 10 MiB per file and 50 MiB total to limit accidental archive expansion.
 - The active-version pointer is written atomically. The previous version remains available for explicit rollback.
 - Removal deactivates a package version; cached version data is retained so rollback and inspection remain possible.
 
