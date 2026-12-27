@@ -4,15 +4,11 @@ ZOS (Universal Operating System) is an ambitious hybrid OS project exploring a u
 
 ## Current status
 
-The repository contains an early C++17 ZOS desktop prototype. It provides:
+The repository contains an early C++17 ZOS user-space prototype and a Debian-based live-image build pipeline. The image recipe and QEMU validation are still being verified by CI; until the clean build and boot test pass, do not describe ZOS as a verified bootable operating system.
 
-- Host hardware detection
-- A system status view
-- A registered application catalog
-- Runtime capability reporting
-- An interactive desktop shell
+The initial graphical image uses Xfce, X11, LightDM, Thunar, and Xfce Terminal. ZOS desktop launch entries are provided through standard freedesktop `.desktop` files. The C++ application registry remains metadata-only and does not yet launch arbitrary application processes.
 
-The first Debian-based desktop image build pipeline is being added. Until its clean build and QEMU boot checks pass, ZOS should not be described as a verified bootable operating system. Windows, Android, and Apple runtime support remains a research goal; these are not currently implemented host compatibility runtimes.
+Windows, Android, and Apple compatibility are not general-purpose implemented runtimes. See the platform and runtime feasibility notes before making compatibility claims.
 
 ## Build the C++ prototype
 
@@ -26,7 +22,7 @@ cmake --build build
 
 Run `zos-core --help` for command-line options.
 
-Start the interactive desktop prototype:
+Start the interactive command-shell prototype:
 
 ```sh
 ./build/zos-core --desktop
@@ -40,18 +36,41 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+Run desktop/package component tests:
+
+```sh
+python3 -m unittest discover -s tests -p 'test_desktop_entries.py' -v
+python3 -m unittest discover -s tests -p 'test_zos_pkg.py' -v
+```
+
 ## Build the live desktop image
 
 See [the live-image build and QEMU test guide](docs/bootable-image.md) and [ADR 0001](docs/adr/0001-linux-desktop-image.md). The build uses Debian 13 (Trixie), amd64, Debian's Linux kernel, and an Xfce desktop. The current recipe is repeatable but not yet guaranteed to produce byte-identical ISO files across dates.
+
+## Desktop and package prototypes
+
+- [Graphical desktop shell and manual smoke test](docs/desktop-shell.md)
+- [Application registry and launch status](docs/application-launching.md)
+- [Linux package-management design and fixture prototype](docs/package-management.md)
+
+The package fixture tool is restricted to a dedicated directory under the system temporary directory. It is not a production package manager and does not modify APT/dpkg.
+
+## Mobile and compatibility feasibility
+
+- [Android ARM64 emulator prototype](docs/mobile-feasibility.md)
+- [Wine/Proton and Waydroid evaluation](docs/runtime-feasibility.md)
+
+The Android prototype is an app running inside Android, not a bootable ZOS mobile OS. Wine and Waydroid support must be validated independently for each host and application.
 
 ## Project layout
 
 - `src/core`: ZOS core application and platform definitions
 - `src/hal`: hardware abstraction layer
 - `config`: live-image package selection and image customizations
-- `scripts`: image build and QEMU smoke-test scripts
-- `tests`: C++ tests
-- `docs`: architecture, platform, vision, and collaboration documents
+- `scripts`: image build, QEMU smoke test, and package fixture helpers
+- `tools`: fixture-only package-management prototype
+- `tests`: C++ and component tests
+- `docs`: architecture, platform, runtime, vision, and collaboration documents
 
 ## License
 
@@ -70,14 +89,5 @@ ZOS welcomes focused, reviewable contributions. Start with:
 - [License decision record](docs/license-decision.md)
 
 ZOS is an independent project. References to Google projects describe technologies being evaluated; they do not imply Google sponsorship, endorsement, or participation.
-
-## Roadmap
-
-The implementation priorities are:
-1. Maintain a reproducible and tested core prototype.
-2. Validate a Linux-based desktop foundation.
-3. Develop a mobile feasibility prototype.
-4. Evaluate application compatibility runtimes individually.
-5. Build a sustainable open-source contributor community.
 
 **ZOS — One OS. All Apps. One Ecosystem.**
