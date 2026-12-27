@@ -43,6 +43,7 @@ run_lb config \
   --debian-installer none \
   --archive-areas main \
   --apt-recommends true \
+  --bootappend-live "boot=live components quiet console=ttyS0,115200n8" \
   --iso-application "ZOS Live" \
   --iso-publisher "ZOS Project" \
   --iso-volume "ZOS_LIVE"
