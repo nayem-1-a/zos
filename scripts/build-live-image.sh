@@ -46,6 +46,8 @@ run_lb config \
   --mirror-binary-security https://security.debian.org/debian-security/ \
   --binary-images iso-hybrid \
   --debian-installer none \
+  --linux-packages linux-image \
+  --linux-flavours amd64 \
   --archive-areas main \
   --apt-recommends true \
   --bootappend-live "boot=live components quiet console=ttyS0,115200n8" \
