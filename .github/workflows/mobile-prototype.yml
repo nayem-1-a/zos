@@ -2,6 +2,7 @@ name: Mobile feasibility prototype
 
 on:
   push:
+    branches: [main]
     paths:
       - "mobile/android/**"
       - "docs/mobile-feasibility.md"
