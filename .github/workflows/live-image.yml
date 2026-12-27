@@ -2,6 +2,7 @@ name: Live image
 
 on:
   push:
+    branches: [main]
     paths:
       - "config/**"
       - "scripts/build-live-image.sh"
