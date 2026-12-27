@@ -1,5 +1,9 @@
 # ZOS desktop session. Keep the source restricted to Debian's main component.
-task-xfce-desktop
+xserver-xorg
+xfce4
+xfce4-terminal
+thunar
+dbus-x11
 lightdm
 network-manager
 sudo
