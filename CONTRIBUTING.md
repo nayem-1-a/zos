@@ -28,6 +28,10 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+## License for contributions
+
+The original ZOS code is licensed under [GPL-2.0-or-later](LICENSE). Contributors retain copyright in their contributions, and by submitting code for inclusion they agree to make that contribution available under GPL-2.0-or-later, unless a separate written agreement says otherwise. Only submit work you wrote or are authorized to contribute. Disclose copied or third-party code and its license; do not assume the ZOS license replaces a dependency's license.
+
 ## Pull request process
 
 1. Create a feature branch from `main`.
