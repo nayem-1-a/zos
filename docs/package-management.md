@@ -20,7 +20,7 @@ Flatpak is a candidate for optional sandboxed desktop applications. It offers ap
 - The ZOS fixture prototype requires a detached Ed25519 signature over the exact manifest bytes, verified by OpenSSL using a public key supplied by the caller.
 - SHA-256 hashes verify each payload file against the signed manifest; a hash alone is not publisher authentication.
 - The prototype never invokes APT, dpkg, sudo, or a shell.
-- The install root is a required explicit directory argument. It must be a dedicated test/staging directory, not the host's system package database.
+- The install root is a required explicit directory argument and is restricted to a dedicated child directory of the system temporary directory. It cannot target host system paths or the host package database.
 - The prototype runs as the invoking user and never silently elevates privileges.
 - A new version is unpacked into a temporary staging directory and published only after all archive paths and hashes validate.
 - The active-version pointer is written atomically. The previous version remains available for explicit rollback.
@@ -30,23 +30,25 @@ Flatpak is a candidate for optional sandboxed desktop applications. It offers ap
 
 The Python prototype accepts a local ZIP package fixture containing `manifest.json` and only the payload files listed in that manifest. It is intentionally not a production repository client and does not download from arbitrary URLs.
 
-Example:
+Create a throwaway signed fixture (the helper keeps its private test key in a temporary directory outside the repository):
 
 ```sh
-python3 tools/zos_pkg.py install fixtures/hello-1.0.0.zip \
+bash scripts/create-package-fixture.sh
+```
+
+Then use the printed package, public-key, and signature paths:
+
+```sh
+python3 tools/zos_pkg.py install /tmp/zos-fixtures.XXXXXX/hello-1.0.0.zip \
   --root /tmp/zos-package-root \
-  --public-key fixtures/trust/public.pem \
-  --signature fixtures/hello-1.0.0.sig
+  --public-key /tmp/zos-fixtures.XXXXXX/public.pem \
+  --signature /tmp/zos-fixtures.XXXXXX/hello-1.0.0.sig
 python3 tools/zos_pkg.py list --root /tmp/zos-package-root
 python3 tools/zos_pkg.py rollback hello --root /tmp/zos-package-root
 python3 tools/zos_pkg.py remove hello --root /tmp/zos-package-root
 ```
 
-Create a signed fixture with the helper:
-
-```sh
-bash scripts/create-package-fixture.sh
-```
+Replace the example temporary directory with the exact path printed by the helper.
 
 ## Tests
 
@@ -54,7 +56,7 @@ bash scripts/create-package-fixture.sh
 python3 -m unittest discover -s tests -p 'test_zos_pkg.py' -v
 ```
 
-Tests cover a valid signed fixture, invalid signature/hash, archive path traversal, missing package/download input, and failed/incomplete installation without publishing a partial active version.
+Tests cover a valid signed fixture, invalid signature/hash, archive path traversal, missing package/download input, unsafe system install roots, package-id traversal, and incomplete installation without publishing a partial active version.
 
 ## Production gaps
 
