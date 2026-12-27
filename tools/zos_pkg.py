@@ -7,6 +7,7 @@ import json
 import os
 import pathlib
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,13 @@ import zipfile
 
 class PackageError(Exception):
     pass
+
+
+def validate_package_id(value):
+    if (not isinstance(value, str) or not value or
+            not value.replace("-", "").replace("_", "").isalnum()):
+        raise PackageError(f"invalid package id: {value!r}")
+    return value
 
 
 def safe_relative_path(value):
@@ -69,14 +77,13 @@ def load_package(package_path, public_key, signature_path):
             manifest = json.loads(manifest_bytes.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise PackageError("manifest is not valid UTF-8 JSON") from exc
+        if not isinstance(manifest, dict):
+            raise PackageError("manifest root must be an object")
 
-        package_id = manifest.get("id")
+        package_id = validate_package_id(manifest.get("id"))
         version = manifest.get("version")
         files = manifest.get("files")
-        if (not isinstance(package_id, str) or
-                not package_id.replace("-", "").replace("_", "").isalnum()):
-            raise PackageError("invalid package id")
-        if (not isinstance(version, str) or
+        if (not isinstance(version, str) or not version or
                 not version.replace(".", "").replace("-", "").isalnum()):
             raise PackageError("invalid package version")
         if not isinstance(files, dict) or not files:
@@ -97,9 +104,9 @@ def load_package(package_path, public_key, signature_path):
                 info = archive.getinfo(normalized)
             except KeyError as exc:
                 raise PackageError(f"missing payload file: {normalized}") from exc
-            # Reject symlinks and non-regular entries.
             mode = (info.external_attr >> 16) & 0xFFFF
-            if mode and not (mode & 0o100000):
+            file_type = stat.S_IFMT(mode)
+            if file_type not in (0, stat.S_IFREG):
                 raise PackageError(f"non-regular payload entry: {normalized}")
             data = archive.read(normalized)
             if hashlib.sha256(data).hexdigest() != expected_hash:
@@ -112,6 +119,7 @@ def load_package(package_path, public_key, signature_path):
 
 
 def load_state(root, package_id):
+    package_id = validate_package_id(package_id)
     state_file = root / "state" / f"{package_id}.json"
     if not state_file.exists():
         return {"current": None, "previous": None}
@@ -119,10 +127,13 @@ def load_state(root, package_id):
         state = json.loads(state_file.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise PackageError(f"invalid package state: {exc}") from exc
+    if not isinstance(state, dict):
+        raise PackageError("package state must be an object")
     return state
 
 
 def write_state(root, package_id, state):
+    package_id = validate_package_id(package_id)
     state_dir = root / "state"
     state_dir.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=".state-", dir=state_dir)
@@ -149,13 +160,14 @@ def install(args):
         raise PackageError(f"version already installed: {package_id} {version}")
     package_dir.mkdir(parents=True, exist_ok=True)
     staging = pathlib.Path(tempfile.mkdtemp(prefix=".staging-", dir=package_dir))
+    published = False
     try:
         for name, data in payload.items():
             target = staging.joinpath(*safe_relative_path(name).parts)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-        # Atomic publication: no partially extracted version is visible.
         os.replace(staging, destination)
+        published = True
         state = load_state(root, package_id)
         write_state(root, package_id, {
             "current": version,
@@ -163,6 +175,8 @@ def install(args):
         })
     except Exception:
         shutil.rmtree(staging, ignore_errors=True)
+        if published:
+            shutil.rmtree(destination, ignore_errors=True)
         raise
     print(f"Installed {package_id} {version} in fixture root {root}")
 
@@ -212,10 +226,9 @@ def parser():
     install_cmd.add_argument("--public-key", required=True)
     install_cmd.add_argument("--signature", required=True)
     install_cmd.set_defaults(func=install)
-    for command, func in (("list", list_packages),):
-        item = sub.add_parser(command)
-        item.add_argument("--root", required=True)
-        item.set_defaults(func=func)
+    item = sub.add_parser("list")
+    item.add_argument("--root", required=True)
+    item.set_defaults(func=list_packages)
     for command, func in (("rollback", rollback), ("remove", remove)):
         item = sub.add_parser(command)
         item.add_argument("package_id")
