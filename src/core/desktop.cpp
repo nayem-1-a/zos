@@ -12,14 +12,14 @@ DesktopShell::DesktopShell(const ZOS::HAL::HardwareInfo& hardware)
 
 void printSystemStatus(std::ostream& output,
                        const ZOS::HAL::HardwareInfo& hardware) {
-    output << "ZOS Desktop Prototype 0.4.0\n";
+    output << "ZOS Desktop Prototype 0.3.0\n";
     output << "Architecture: " << hardware.architecture << "\n";
     output << "Host OS: " << hardware.hostOS << "\n";
     output << "Logical cores: " << hardware.logicalCores << "\n";
 }
 
 int DesktopShell::run(std::istream& input, std::ostream& output) {
-    output << "ZOS Desktop Prototype 0.4.0\n";
+    output << "ZOS Desktop Prototype 0.3.0\n";
     output << "Type 'help' for commands or 'exit' to quit.\n";
 
     std::string command;
