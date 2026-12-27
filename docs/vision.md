@@ -1,45 +1,44 @@
-:::writing{variant="document" id="73182"}
 # ZOS — Universal Operating System
 
 **One OS. All Apps. One Ecosystem.**
 
 ## 1. Introduction
 
-ZOS is an ambitious hybrid operating system project designed to create a unified computing environment capable of supporting applications from multiple operating system ecosystems.
+ZOS is an independent open-source project exploring a unified computing experience across desktop and mobile devices.
 
 ## 2. Vision
 
-Our vision is to reduce platform barriers and provide users with a unified experience across different application ecosystems.
+Reduce friction between application ecosystems through a coherent user experience, modular system services, and independently maintained compatibility technologies.
 
-## 3. Core Goals
+## 3. Core goals
 
-- Android application support (.apk)
-- Windows application compatibility (.exe)
-- Native Linux application support
-- Future Apple platform compatibility, subject to Apple's authorization and technical limitations.
-- Unified desktop environment
-- Universal application launcher
-- Centralized application management
+- Build a reliable Linux-based desktop foundation.
+- Develop shared ZOS core libraries and system services.
+- Provide native Linux application integration.
+- Evaluate Windows application compatibility through suitable technologies such as Wine.
+- Evaluate Android application integration through technologies such as Waydroid where supported.
+- Explore a mobile experience with a shared core and a device-appropriate interface.
+- Research Apple-platform possibilities only where technically, legally, and contractually permitted.
 
-## 4. Architecture
+## 4. Reality and scope
 
-ZOS will initially explore a hybrid Linux-based architecture with dedicated compatibility runtimes.
+The current repository is an early C++17 user-space prototype. It is not yet a bootable operating system and does not currently execute Windows, Android, or Apple applications. Each compatibility target is a separate engineering project; support will be claimed only after implementation and testing.
 
-## 5. Development Philosophy
+## 5. Development principles
 
-- Open development
-- Security first
-- Modular architecture
-- Hardware compatibility
-- Developer-friendly ecosystem
+- Open and reviewable development.
+- Security and privacy by design.
+- Modular architecture and documented interfaces.
+- Hardware support based on reproducible testing.
+- Evidence-based compatibility claims.
+- Incremental delivery and maintainable code.
 
-## 6. Long-Term Goal
+## 6. Long-term goal
 
-Build a unified operating system ecosystem that makes cross-platform computing simpler and more accessible.
+Build a practical, secure, and extensible computing ecosystem that makes cross-platform workflows simpler without pretending that different operating systems share a single executable format.
 
 ---
 
 **Project:** ZOS  
-**Status:** Early Development  
+**Status:** Early development  
 **Repository:** zos
-::
