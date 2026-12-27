@@ -66,9 +66,9 @@ run_lb config \
 # explicitly for both image construction and the resulting live system.
 mkdir -p config/archives
 printf '%s\n' 'deb https://security.debian.org/debian-security trixie-security main' \
-  > config/archives/zos-security.list.chroot
+  | sudo tee config/archives/zos-security.list.chroot >/dev/null
 printf '%s\n' 'deb https://security.debian.org/debian-security trixie-security main' \
-  > config/archives/zos-security.list.binary
+  | sudo tee config/archives/zos-security.list.binary >/dev/null
 
 run_lb build
 
