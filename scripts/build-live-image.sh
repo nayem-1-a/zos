@@ -39,6 +39,7 @@ cd "$WORK_DIR"
 run_lb config \
   --distribution trixie \
   --architectures amd64 \
+  --live-packages "live-boot live-config" \
   --mirror-bootstrap https://deb.debian.org/debian/ \
   --mirror-chroot https://deb.debian.org/debian/ \
   --mirror-chroot-security https://security.debian.org/debian-security/ \
