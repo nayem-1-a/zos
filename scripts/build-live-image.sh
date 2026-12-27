@@ -39,6 +39,11 @@ cd "$WORK_DIR"
 run_lb config \
   --distribution trixie \
   --architectures amd64 \
+  --mirror-bootstrap https://deb.debian.org/debian/ \
+  --mirror-chroot https://deb.debian.org/debian/ \
+  --mirror-chroot-security https://security.debian.org/debian-security/ \
+  --mirror-binary https://deb.debian.org/debian/ \
+  --mirror-binary-security https://security.debian.org/debian-security/ \
   --binary-images iso-hybrid \
   --debian-installer none \
   --archive-areas main \
