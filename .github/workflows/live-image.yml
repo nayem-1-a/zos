@@ -30,12 +30,12 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Install image build and test tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes live-build xorriso squashfs-tools qemu-system-x86
+          sudo apt-get install --yes live-build xorriso squashfs-tools qemu-system-x86 debian-archive-keyring
 
       - name: Build clean ZOS live image
         run: bash scripts/build-live-image.sh
