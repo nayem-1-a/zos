@@ -116,6 +116,19 @@ class PackagePrototypeTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse((self.install_root / "packages/demo/1.0.0").exists())
 
+    def test_oversized_payload_is_rejected(self):
+        large_payload = b"x" * (10 * 1024 * 1024 + 1)
+        self.manifest["files"] = {
+            "bin/demo.txt": hashlib.sha256(large_payload).hexdigest()
+        }
+        self.manifest_bytes = (json.dumps(self.manifest, separators=(",", ":")) + "\\n").encode()
+        self.write_package(payload=large_payload)
+        self.sign()
+        result = self.install()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("size limit", result.stderr)
+        self.assertFalse((self.install_root / "packages/demo/1.0.0").exists())
+
     def test_path_traversal_is_rejected(self):
         self.manifest["files"] = {
             "../outside.txt": hashlib.sha256(self.payload).hexdigest()
