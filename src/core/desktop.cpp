@@ -40,11 +40,29 @@ bool DesktopShell::executeCommand(const std::string& command,
     std::istringstream parser(command);
     std::string action;
     std::string argument;
+    std::string extra;
     parser >> action >> argument;
 
     if (action.empty()) {
         return true;
     }
+
+    const bool hasExtraArgument = static_cast<bool>(parser >> extra);
+    if (action == "open") {
+        if (argument.empty() || hasExtraArgument) {
+            output << "Usage: open <app-id>\n";
+            return true;
+        }
+    } else if (action == "help" || action == "status" ||
+               action == "apps" || action == "runtimes" ||
+               action == "clear" || action == "exit" ||
+               action == "quit") {
+        if (!argument.empty()) {
+            output << "Command does not accept arguments: " << action << "\n";
+            return true;
+        }
+    }
+
     if (action == "exit" || action == "quit") {
         return false;
     }
@@ -87,10 +105,6 @@ bool DesktopShell::executeCommand(const std::string& command,
         return true;
     }
     if (action == "open") {
-        if (argument.empty()) {
-            output << "Usage: open <app-id>\n";
-            return true;
-        }
         const auto* application = registry_.find(argument);
         if (application == nullptr) {
             output << "Application not found: " << argument << "\n";

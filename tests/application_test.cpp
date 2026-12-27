@@ -49,6 +49,22 @@ int main() {
 
     output.str("");
     output.clear();
+    passed &= require(shell.executeCommand("status unexpected", output),
+                      "invalid status arguments should not exit the shell");
+    passed &= require(output.str().find("does not accept arguments") !=
+                          std::string::npos,
+                      "commands without parameters should reject extra arguments");
+
+    output.str("");
+    output.clear();
+    passed &= require(shell.executeCommand("open terminal extra", output),
+                      "invalid open arguments should not exit the shell");
+    passed &= require(output.str().find("Usage: open <app-id>") !=
+                          std::string::npos,
+                      "open should reject extra arguments");
+
+    output.str("");
+    output.clear();
     passed &= require(shell.executeCommand("open terminal", output),
                       "open command should keep the shell running");
     passed &= require(output.str().find("Application entry selected: ZOS Terminal") !=
