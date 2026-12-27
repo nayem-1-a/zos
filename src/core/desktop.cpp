@@ -12,14 +12,14 @@ DesktopShell::DesktopShell(const ZOS::HAL::HardwareInfo& hardware)
 
 void printSystemStatus(std::ostream& output,
                        const ZOS::HAL::HardwareInfo& hardware) {
-    output << "ZOS Desktop Prototype 0.3.0\n";
+    output << "ZOS Desktop Prototype 0.4.0\n";
     output << "Architecture: " << hardware.architecture << "\n";
     output << "Host OS: " << hardware.hostOS << "\n";
     output << "Logical cores: " << hardware.logicalCores << "\n";
 }
 
 int DesktopShell::run(std::istream& input, std::ostream& output) {
-    output << "ZOS Desktop Prototype\n";
+    output << "ZOS Desktop Prototype 0.4.0\n";
     output << "Type 'help' for commands or 'exit' to quit.\n";
 
     std::string command;
@@ -53,7 +53,7 @@ bool DesktopShell::executeCommand(const std::string& command,
         output << "  status              Show system information\n";
         output << "  apps                List registered applications\n";
         output << "  runtimes            Show compatibility status\n";
-        output << "  open <app-id>       Open a registered application\n";
+        output << "  open <app-id>       Inspect an application entry\n";
         output << "  clear               Clear this shell\n";
         output << "  exit                Quit ZOS desktop\n";
         return true;
@@ -63,7 +63,7 @@ bool DesktopShell::executeCommand(const std::string& command,
         return true;
     }
     if (action == "apps") {
-        output << "Registered applications:\n";
+        output << "Registered application entries (not running processes):\n";
         for (const auto& application : registry_.applications()) {
             output << "  " << application.id << " - "
                    << application.name << " ["
@@ -98,12 +98,12 @@ bool DesktopShell::executeCommand(const std::string& command,
         }
         const auto capability = runtimeCapability(application->platform);
         if (!capability.available) {
-            output << "Cannot open " << application->name
+            output << "Cannot launch " << application->name
                    << ": " << capability.status << "\n";
             return true;
         }
-        output << "Opened " << application->name
-               << " (" << application->description << ")\n";
+        output << "Application entry selected: " << application->name << "\n";
+        output << "Launch status: not implemented (prototype metadata only).\n";
         return true;
     }
     if (action == "clear") {
