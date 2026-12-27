@@ -1,18 +1,18 @@
 # ZOS — System Architecture
 
-**Version:** 0.4  
-**Status:** Architecture proposal and prototype boundary  
+**Version:** 0.5  
+**Status:** Architecture proposal with an initial Linux image decision  
 **Targets:** Desktop first; mobile feasibility in parallel
 
 ## 1. Purpose
 
 ZOS is an independent project exploring a unified computing environment for desktop and mobile devices. Its long-term goal is to make applications from different ecosystems easier to discover and use through one coherent experience.
 
-ZOS is not a new kernel intended to replace Linux, and it is not currently a bootable operating system. Compatibility is not automatic: each application ecosystem needs its own supported runtime, platform APIs, graphics integration, packaging, and security model.
+ZOS is not a new kernel intended to replace Linux. The C++ prototype and first desktop image are separate milestones. Compatibility is not automatic: each application ecosystem needs its own supported runtime, platform APIs, graphics integration, packaging, and security model.
 
-## 2. Current implementation (0.3 prototype)
+## 2. Current implementation
 
-The repository currently contains a C++17 user-space prototype built with CMake. It includes:
+The repository contains an early C++17 user-space prototype built with CMake. It includes:
 
 - Hardware and host-system information detection.
 - A system status view.
@@ -21,7 +21,9 @@ The repository currently contains a C++17 user-space prototype built with CMake.
 - An interactive command-line desktop shell.
 - Automated CMake/CTest coverage for hardware and core behavior.
 
-The prototype runs as a normal program on its host operating system. It does not boot independently, manage kernel processes or memory, provide device drivers, or run Windows, Android, macOS, or iOS applications.
+The prototype runs as a normal program on its host operating system. It does not manage kernel processes or memory, provide device drivers, or run Windows, Android, macOS, or iOS applications.
+
+The first Linux desktop image build pipeline is being introduced separately. It must pass its clean-build and QEMU boot checks before being described as a verified bootable ZOS release.
 
 ## 3. Target architecture
 
@@ -29,9 +31,11 @@ The proposed system is divided into independently testable layers.
 
 ### Layer 1: Linux platform foundation
 
-The first desktop distribution is expected to use an established Linux distribution and its kernel. This avoids duplicating mature kernel functionality.
+The first desktop image decision is Debian 13 (Trixie), targeting x86_64 / Debian `amd64`. It uses Debian's `linux-image-amd64` kernel metapackage and a live-build-generated hybrid ISO. The initial graphical session is Xfce with LightDM.
 
-Responsibilities supplied by the Linux platform include process scheduling, virtual memory, device drivers, filesystems, networking, and kernel security. The base distribution, kernel release policy, and image-building approach remain open decisions.
+The default image build is restricted to Debian's `main` archive component. Non-free firmware and proprietary applications are excluded, so some physical devices may need additional separately reviewed support. The exact rationale, update policy, tooling, and reproducibility boundary are recorded in [ADR 0001](adr/0001-linux-desktop-image.md).
+
+This foundation delegates process scheduling, virtual memory, device drivers, filesystems, networking, and kernel security to Debian and Linux. ZOS will build its own user experience and services on top of these established components rather than claiming to be a new kernel.
 
 ### Layer 2: ZOS core and system services
 
@@ -81,16 +85,15 @@ Longer-term components may include an application catalogue, developer tools, up
 
 1. Keep the C++ prototype reproducible and continuously tested.
 2. Stabilize core interfaces and hardware-information abstractions.
-3. Evaluate Linux base distributions and desktop frameworks using documented criteria.
-4. Produce a reproducible desktop development image.
-5. Integrate and test native Linux application workflows.
-6. Build a separate mobile feasibility prototype.
-7. Evaluate Windows and Android compatibility independently.
-8. Expand hardware support, security testing, and release automation.
+3. Build and verify the Debian-based desktop image.
+4. Integrate and test native Linux application workflows.
+5. Build a separate mobile feasibility prototype.
+6. Evaluate Windows and Android compatibility independently.
+7. Expand hardware support, security testing, and release automation.
 
 ## 6. Open technical decisions
 
-The following choices require evidence from prototypes before adoption: base distribution, kernel support policy, desktop framework and display protocol, system-service IPC, package/update system, mobile device support matrix, and compatibility runtime versions.
+The desktop base distribution and image tooling are selected for the first milestone. Remaining decisions include the long-term desktop framework and display protocol, system-service IPC, package/update system, mobile device support matrix, and compatibility runtime versions.
 
 ## 7. Long-term vision
 
