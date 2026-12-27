@@ -26,10 +26,18 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      # v6.0.3+ supports GitHub repositories using SHA-256 object IDs.
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.ref }}
+      - name: Download source archive (SHA-256 repository compatibility)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 "https://codeload.github.com/${GITHUB_REPOSITORY}/legacy.tar.gz/${GITHUB_SHA}" -o "$RUNNER_TEMP/zos-source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/zos-source.tar.gz" --strip-components=1 -C "$GITHUB_WORKSPACE"
+      - name: Download source archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://codeload.github.com/$env:GITHUB_REPOSITORY/legacy.tar.gz/$env:GITHUB_SHA" -OutFile "$env:RUNNER_TEMP\zos-source.tar.gz"
+          tar -xzf "$env:RUNNER_TEMP\zos-source.tar.gz" --strip-components=1 -C "$env:GITHUB_WORKSPACE"
 
       - name: Configure
         run: cmake -S . -B build -DBUILD_TESTING=ON
