@@ -12,9 +12,9 @@ The repository contains an early C++17 ZOS desktop prototype. It provides:
 - Runtime capability reporting
 - An interactive desktop shell
 
-ZOS is **not a bootable operating system yet**. Windows, Android, and Apple runtime support is represented explicitly as capability/status information; these are not currently implemented host compatibility runtimes.
+The first Debian-based desktop image build pipeline is being added. Until its clean build and QEMU boot checks pass, ZOS should not be described as a verified bootable operating system. Windows, Android, and Apple runtime support remains a research goal; these are not currently implemented host compatibility runtimes.
 
-## Build
+## Build the C++ prototype
 
 ZOS uses CMake 3.16 or newer:
 
@@ -40,10 +40,16 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+## Build the live desktop image
+
+See [the live-image build and QEMU test guide](docs/bootable-image.md) and [ADR 0001](docs/adr/0001-linux-desktop-image.md). The build uses Debian 13 (Trixie), amd64, Debian's Linux kernel, and an Xfce desktop. The current recipe is repeatable but not yet guaranteed to produce byte-identical ISO files across dates.
+
 ## Project layout
 
 - `src/core`: ZOS core application and platform definitions
 - `src/hal`: hardware abstraction layer
+- `config`: live-image package selection and image customizations
+- `scripts`: image build and QEMU smoke-test scripts
 - `tests`: C++ tests
 - `docs`: architecture, platform, vision, and collaboration documents
 
