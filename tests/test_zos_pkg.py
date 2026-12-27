@@ -121,7 +121,7 @@ class PackagePrototypeTests(unittest.TestCase):
         self.manifest["files"] = {
             "bin/demo.txt": hashlib.sha256(large_payload).hexdigest()
         }
-        self.manifest_bytes = (json.dumps(self.manifest, separators=(",", ":")) + "\\n").encode()
+        self.manifest_bytes = (json.dumps(self.manifest, separators=(",", ":")) + "\n").encode()
         self.write_package(payload=large_payload)
         self.sign()
         result = self.install()
