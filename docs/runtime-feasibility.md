@@ -2,7 +2,7 @@
 
 ## Scope and decision
 
-ZOS will evaluate application runtimes as separate, optional integrations. A file extension is not a compatibility guarantee. The initial investigation covers Wine for Windows applications on Linux and Waydroid for Android applications on Linux.
+ZOS evaluates application runtimes as separate, optional integrations. A file extension is not a compatibility guarantee. The initial investigation covers Wine for Windows applications on Linux and Waydroid for Android applications on Linux.
 
 No runtime is enabled merely because its executable is installed. The current C++ runtime capability API intentionally continues to report Windows and Android as unavailable until an integration passes launch, lifecycle, security, and compatibility tests.
 
@@ -35,7 +35,15 @@ A Waydroid proof-of-concept host must provide:
 - A dedicated unprivileged test account and isolated test data.
 - A reversible test procedure that does not alter the host's normal package database.
 
-The GitHub-hosted CI runner is not a supported Waydroid test host: it does not provide the required Android container kernel/device/session setup. The repository probe reports missing prerequisites rather than claiming success. A real Waydroid boot and APK launch must be recorded manually on a supported host before marking this runtime as validated.
+The repository includes `scripts/test-waydroid-apk.sh`. After installing and starting Waydroid using the host's documented setup, run:
+
+```sh
+bash scripts/test-waydroid-apk.sh /path/to/app-debug.apk
+```
+
+The script checks for a Wayland session, binder device, and a running Waydroid session before installing and launching only the ZOS mobile preview APK (`org.zos.mobile`). It does not invoke sudo or modify the host package database. Record the Linux kernel, Waydroid image, and APK version if the app launches.
+
+The GitHub-hosted CI runner is not a supported Waydroid test host: it does not provide the required Android container kernel/device/session setup. The CI probe reports missing prerequisites rather than claiming success. A real Waydroid boot and APK launch must be recorded manually on a supported host before marking this runtime as validated.
 
 ## Probe
 
@@ -64,7 +72,7 @@ The JSON output reports Wine executable/version and Waydroid executable, binder-
 |---|---|---|---|
 | Wine | Host executable/version | Tiny PE console fixture | Not certified; per-app testing required |
 | Proton | Package/version research | Not in CI | Gaming-focused; not enabled |
-| Waydroid | Binary + binder + Wayland prerequisites | Not possible on generic hosted runner | Manual host boot and APK test required |
+| Waydroid | Binary + binder + Wayland prerequisites | Not possible on generic hosted runner | Scripted manual boot/session and ZOS APK launch; not yet run |
 | Native Linux | Debian package/session | Existing Linux build | First integration target |
 
 ## Explicit non-goals
