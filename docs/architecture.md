@@ -1,120 +1,163 @@
 # ZOS — System Architecture
 
+**Project:** ZOS (Universal Operating System)  
 **Version:** 0.1  
-**Status:** Initial Architecture Proposal
+**Status:** Initial Architecture Planning  
+**Architecture:** Modular Linux-Based Hybrid OS
 
-## 1. Overview
+## 1. Introduction
 
-ZOS is designed as a modular, hybrid operating system that aims to provide a unified environment for applications from multiple platforms.
+ZOS is designed as a modular operating system that aims to provide a unified environment for applications from multiple computing ecosystems.
 
-The initial implementation will use the Linux kernel as its foundation.
+The initial implementation will use a Linux-based foundation with independent compatibility runtimes.
 
-## 2. Core Architecture
+## 2. Architecture Overview
 
-ZOS will consist of the following layers:
+ZOS will consist of the following major layers:
 
-### Layer 1: ZOS Kernel Foundation
-- Linux kernel
-- Hardware management
-- Memory management
-- Process scheduling
-- Device drivers
-- System security
+1. Hardware Layer
+2. Kernel Layer
+3. System Services Layer
+4. Compatibility Layer
+5. Desktop Environment Layer
+6. Application Layer
 
-### Layer 2: ZOS Core Services
-- Process manager
-- Storage manager
-- Network manager
-- Permission manager
-- System update service
+## 3. Hardware Layer
 
-### Layer 3: Universal Runtime Engine
+Responsible for communication with physical hardware.
 
-This layer will manage application compatibility.
+Key components:
+- CPU
+- RAM
+- GPU
+- Storage Devices
+- Network Adapters
+- Input and Output Devices
 
-#### Android Runtime
+## 4. Kernel Layer
+
+The initial ZOS foundation will use the Linux Kernel.
+
+Core responsibilities:
+- Process Management
+- Memory Management
+- Device Management
+- File System Support
+- Networking
+- System Security
+
+## 5. System Services Layer
+
+This layer will provide essential operating system services.
+
+Planned components:
+- ZOS Service Manager
+- Storage Management
+- Network Management
+- User Management
+- Permission Management
+- Update Management
+
+## 6. Compatibility Layer
+
+ZOS will investigate separate compatibility solutions.
+
+### Android Compatibility
 - APK application support
 - Android runtime integration
 - Application isolation
 
-#### Windows Runtime
+Potential technology: Waydroid or another suitable Android runtime.
+
+### Windows Compatibility
 - EXE application compatibility
-- Wine integration
-- Windows API compatibility
+- Windows API translation
+- Application execution environment
 
-#### Linux Runtime
+Potential technology: Wine.
+
+### Linux Compatibility
 - Native Linux applications
-- AppImage support
-- Flatpak support
 - Package management
+- Standard Linux application support
 
-#### Apple Compatibility
-- Future research into macOS and iOS application compatibility
-- Subject to Apple authorization, licensing and technical limitations
-- Not part of the initial implementation
+### Apple Platform Compatibility
+Future research only, subject to technical, legal and licensing limitations.
 
-### Layer 4: ZOS Desktop Environment
-- Custom desktop interface
-- Window manager
-- Taskbar
-- Application launcher
-- File manager
-- System settings
-- Notifications
+## 7. Desktop Environment
 
-### Layer 5: ZOS Ecosystem
-- Universal App Store
-- Application management
-- Cloud synchronization
-- Developer tools
-- Software updates
+ZOS will eventually develop a unified desktop experience.
 
-## 3. Application Execution Strategy
+Planned components:
+- ZOS Desktop
+- Universal Application Launcher
+- Window Manager
+- File Manager
+- System Settings
+- Notification Center
+- Application Store
 
-ZOS will use different execution technologies depending on the application platform.
+## 8. Security Architecture
 
-| Platform | Proposed Technology |
-|---|---|
-| Linux | Native execution |
-| Windows | Wine |
-| Android | Waydroid |
-| macOS | Future authorized compatibility research |
-| iOS | Future authorized compatibility research |
+Security will be a fundamental design requirement.
 
-## 4. Security Architecture
+Planned features:
+- Application Sandboxing
+- User Permission Control
+- Secure Updates
+- Process Isolation
+- Access Control
+- System Integrity Protection
 
-- Application sandboxing
-- User permission management
-- Secure software installation
-- Process isolation
-- System integrity protection
+## 9. Development Strategy
 
-## 5. Hardware Architecture
+Development will proceed incrementally.
 
-Initial target:
-- x86_64 computers
-- UEFI boot
-- Desktop and laptop hardware
+Phase 1: Architecture and Documentation
 
-Future target:
-- ARM64 devices
-- Mobile hardware
-- Other supported architectures
+Phase 2: Linux-Based Core Foundation
 
-## 6. Development Strategy
+Phase 3: Essential System Services
 
-ZOS will be developed incrementally.
+Phase 4: Desktop Environment
 
-1. Establish a bootable Linux-based foundation.
-2. Develop ZOS desktop environment.
-3. Integrate Linux application support.
-4. Integrate Windows compatibility.
-5. Integrate Android application support.
-6. Develop the ZOS ecosystem.
-7. Research additional platform compatibility.
+Phase 5: Linux Application Integration
 
-## 7. Long-Term Vision
+Phase 6: Android Compatibility Research and Integration
 
-The long-term goal is to create a unified computing platform that reduces the boundaries between operating system ecosystems.
+Phase 7: Windows Compatibility Research and Integration
 
-**ZOS — One OS. All Apps. One Ecosystem.**
+Phase 8: Security, Testing and Optimization
+
+## 10. Architectural Principles
+
+- Modular Design
+- Open Development
+- Security First
+- Hardware Compatibility
+- Maintainability
+- Performance
+- Developer-Friendly Architecture
+
+## 11. Important Technical Decisions
+
+The following decisions are not finalized:
+
+- Linux distribution base
+- Kernel version
+- Desktop framework
+- Primary programming languages
+- Package management system
+- Android runtime selection
+- Windows compatibility implementation
+
+These decisions will be made after technical evaluation and prototype testing.
+
+## 12. Long-Term Vision
+
+ZOS aims to become a unified computing platform that simplifies cross-platform application usage through a modular and extensible operating system architecture.
+
+**Project:** ZOS  
+**Repository:** zos  
+**Document:** System Architecture  
+**Version:** 0.1
