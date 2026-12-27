@@ -14,6 +14,7 @@ add_executable(zos-core
     src/core/application.cpp
     src/core/desktop.cpp
     src/core/runtime.cpp
+    src/core/service.cpp
     src/hal/hardware.cpp
 )
 
@@ -78,6 +79,24 @@ if(BUILD_TESTING)
         )
     endif()
 
+    add_executable(zos-service-tests
+        tests/service_test.cpp
+        src/core/service.cpp
+    )
+
+    target_include_directories(zos-service-tests PRIVATE src/core)
+
+    if(MSVC)
+        target_compile_options(zos-service-tests PRIVATE /W4)
+    else()
+        target_compile_options(zos-service-tests PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+        )
+    endif()
+
     add_test(NAME hardware COMMAND zos-hardware-tests)
     add_test(NAME core COMMAND zos-core-tests)
+    add_test(NAME services COMMAND zos-service-tests)
 endif()
