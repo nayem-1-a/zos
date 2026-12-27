@@ -26,8 +26,15 @@ if [[ "$binder_found" -ne 1 ]]; then
   echo "Error: no binder device found; this host is not ready for Waydroid." >&2
   exit 1
 fi
-if ! waydroid status; then
-  echo "Error: Waydroid session/container is not ready." >&2
+STATUS="$(waydroid status 2>&1)" || {
+  echo "$STATUS" >&2
+  echo "Error: Waydroid status check failed." >&2
+  exit 1
+}
+if ! grep -q "Session: RUNNING" <<<"$STATUS" ||
+   ! grep -q "Container: RUNNING" <<<"$STATUS"; then
+  echo "$STATUS" >&2
+  echo "Error: both Waydroid session and container must be RUNNING." >&2
   echo "Start and verify the Waydroid session using your host's documented procedure, then retry." >&2
   exit 1
 fi
