@@ -1,5 +1,6 @@
 #include <iostream>
 #include <sstream>
+#include <string>
 #include "application.hpp"
 #include "desktop.hpp"
 #include "runtime.hpp"
@@ -31,6 +32,11 @@ int main() {
     passed &= require(linux.available,
                       "Linux runtime should be available");
 
+    const auto windows = ZOS::Core::runtimeCapability(
+        ZOS::Core::PlatformId::Windows);
+    passed &= require(!windows.available,
+                      "Windows compatibility must remain unavailable");
+
     const ZOS::HAL::HardwareInfo hardware{"x86_64", "Linux", 4};
     ZOS::Core::DesktopShell shell(hardware);
     std::ostringstream output;
@@ -44,10 +50,20 @@ int main() {
     output.str("");
     output.clear();
     passed &= require(shell.executeCommand("open terminal", output),
-                      "open terminal should keep the shell running");
-    passed &= require(output.str().find("Opened ZOS Terminal") !=
+                      "open command should keep the shell running");
+    passed &= require(output.str().find("Application entry selected: ZOS Terminal") !=
                           std::string::npos,
-                      "Linux applications should open");
+                      "open should identify the selected application entry");
+    passed &= require(output.str().find("not implemented") !=
+                          std::string::npos,
+                      "prototype must not claim to launch a real process");
+
+    output.str("");
+    output.clear();
+    shell.executeCommand("open wine-preview", output);
+    passed &= require(output.str().find("Cannot launch") !=
+                          std::string::npos,
+                      "unavailable platform apps must not be launched");
 
     if (passed) {
         std::cout << "ZOS core tests passed.\n";
