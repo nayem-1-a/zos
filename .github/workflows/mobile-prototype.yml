@@ -26,12 +26,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - name: Download source archive (SHA-256 repository compatibility)
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 "https://codeload.github.com/${GITHUB_REPOSITORY}/legacy.tar.gz/${GITHUB_SHA}" -o "$RUNNER_TEMP/zos-source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/zos-source.tar.gz" --strip-components=1 -C "$GITHUB_WORKSPACE"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"

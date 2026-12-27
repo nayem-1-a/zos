@@ -36,6 +36,8 @@ cp -a "$ROOT_DIR/config/." "$WORK_DIR/config/"
 
 cd "$WORK_DIR"
 
+export LB_LIVE_PACKAGES="live-boot"
+
 run_lb config \
   --distribution trixie \
   --architectures amd64 \
@@ -49,6 +51,7 @@ run_lb config \
   --debian-installer none \
   --linux-packages linux-image \
   --linux-flavours amd64 \
+  --live-packages live-boot \
   --archive-areas main \
   --apt-recommends true \
   --bootappend-live "boot=live components quiet console=ttyS0,115200n8" \
