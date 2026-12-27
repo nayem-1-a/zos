@@ -2,6 +2,7 @@ name: Compatibility runtime prototypes
 
 on:
   push:
+    branches: [main]
     paths:
       - "scripts/probe-compat-runtimes.py"
       - "scripts/test-waydroid-apk.sh"
