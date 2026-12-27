@@ -6,7 +6,6 @@ on:
     paths:
       - "scripts/probe-compat-runtimes.py"
       - "scripts/test-waydroid-apk.sh"
-      - "scripts/test-waydroid-apk.sh"
       - "tests/runtime-fixtures/**"
       - "docs/runtime-feasibility.md"
       - ".github/workflows/runtime-prototypes.yml"
@@ -31,6 +30,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - name: Install Wine and MinGW
         run: |
           sudo dpkg --add-architecture i386
