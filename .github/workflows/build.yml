@@ -29,7 +29,7 @@ jobs:
       # v6.0.3+ supports GitHub repositories using SHA-256 object IDs.
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Configure
         run: cmake -S . -B build -DBUILD_TESTING=ON
