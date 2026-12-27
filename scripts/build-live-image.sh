@@ -36,6 +36,9 @@ cp -a "$ROOT_DIR/config/." "$WORK_DIR/config/"
 
 cd "$WORK_DIR"
 
+# Debian live-build defaults to casper on some Ubuntu build hosts. Select Debian\x27s live-boot stack explicitly.
+export LB_LIVE_PACKAGES="live-boot live-config"
+
 run_lb config \
   --distribution trixie \
   --architectures amd64 \
