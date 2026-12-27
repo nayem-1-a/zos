@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "scripts/probe-compat-runtimes.py"
+      - "scripts/test-waydroid-apk.sh"
+      - "scripts/test-waydroid-apk.sh"
       - "tests/runtime-fixtures/**"
       - "docs/runtime-feasibility.md"
       - ".github/workflows/runtime-prototypes.yml"
