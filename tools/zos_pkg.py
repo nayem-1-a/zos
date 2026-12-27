@@ -118,6 +118,17 @@ def load_package(package_path, public_key, signature_path):
         return package_id, version, payload
 
 
+def validate_test_root(root):
+    root = pathlib.Path(root).expanduser().resolve()
+    temp_root = pathlib.Path(tempfile.gettempdir()).resolve()
+    if root == temp_root or not root.is_relative_to(temp_root):
+        raise PackageError(
+            "package prototype is restricted to a dedicated directory under "
+            f"{temp_root}; it must never target host system paths"
+        )
+    return root
+
+
 def load_state(root, package_id):
     package_id = validate_package_id(package_id)
     state_file = root / "state" / f"{package_id}.json"
@@ -149,9 +160,7 @@ def write_state(root, package_id, state):
 
 
 def install(args):
-    root = pathlib.Path(args.root).expanduser().resolve()
-    if root == pathlib.Path("/") or root == pathlib.Path.home():
-        raise PackageError("refusing unsafe install root; choose a dedicated test directory")
+    root = validate_test_root(args.root)
     package_id, version, payload = load_package(
         args.package, args.public_key, args.signature)
     package_dir = root / "packages" / package_id
@@ -182,7 +191,7 @@ def install(args):
 
 
 def list_packages(args):
-    root = pathlib.Path(args.root).expanduser().resolve()
+    root = validate_test_root(args.root)
     state_dir = root / "state"
     if not state_dir.exists():
         print("No packages installed.")
@@ -193,7 +202,7 @@ def list_packages(args):
 
 
 def rollback(args):
-    root = pathlib.Path(args.root).expanduser().resolve()
+    root = validate_test_root(args.root)
     state = load_state(root, args.package_id)
     previous = state.get("previous")
     if not previous or not (root / "packages" / args.package_id / previous).is_dir():
