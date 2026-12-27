@@ -83,6 +83,21 @@ class PackagePrototypeTests(unittest.TestCase):
             self.payload,
         )
 
+    def test_system_install_root_is_refused(self):
+        result = self.run_tool(
+            "install", str(self.package), "--root", "/usr",
+            "--public-key", str(self.public), "--signature", str(self.signature),
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("restricted to a dedicated directory", result.stderr)
+
+    def test_package_id_path_traversal_is_refused(self):
+        result = self.run_tool(
+            "remove", "../outside", "--root", str(self.install_root)
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.root / "outside.json").exists())
+
     def test_missing_download_is_rejected(self):
         result = self.install(self.root / "missing.zip")
         self.assertNotEqual(result.returncode, 0)
