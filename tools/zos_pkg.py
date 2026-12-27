@@ -18,6 +18,10 @@ class PackageError(Exception):
     pass
 
 
+MAX_FILE_SIZE = 10 * 1024 * 1024
+MAX_TOTAL_SIZE = 50 * 1024 * 1024
+
+
 def validate_package_id(value):
     if (not isinstance(value, str) or not value or
             not value.replace("-", "").replace("_", "").isalnum()):
@@ -91,6 +95,7 @@ def load_package(package_path, public_key, signature_path):
 
         expected_names = {"manifest.json"}
         payload = {}
+        total_size = 0
         for name, expected_hash in files.items():
             relative = safe_relative_path(name)
             if (not isinstance(expected_hash, str) or len(expected_hash) != 64
@@ -108,6 +113,11 @@ def load_package(package_path, public_key, signature_path):
             file_type = stat.S_IFMT(mode)
             if file_type not in (0, stat.S_IFREG):
                 raise PackageError(f"non-regular payload entry: {normalized}")
+            if info.file_size > MAX_FILE_SIZE:
+                raise PackageError(f"payload file exceeds size limit: {normalized}")
+            total_size += info.file_size
+            if total_size > MAX_TOTAL_SIZE:
+                raise PackageError("package payload exceeds total size limit")
             data = archive.read(normalized)
             if hashlib.sha256(data).hexdigest() != expected_hash:
                 raise PackageError(f"SHA-256 mismatch: {normalized}")
