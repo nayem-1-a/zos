@@ -1,4 +1,6 @@
 # ZOS desktop session. Keep the source restricted to Debian's main component.
+live-boot
+live-config
 xserver-xorg
 xfce4
 xfce4-appfinder
