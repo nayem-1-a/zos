@@ -52,6 +52,7 @@ run_lb config \
   --linux-packages linux-image \
   --linux-flavours amd64 \
   --initramfs live-boot \
+  --initsystem systemd \
   --archive-areas main \
   --apt-recommends true \
   --bootappend-live "boot=live components quiet console=ttyS0,115200n8" \
