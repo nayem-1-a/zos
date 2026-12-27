@@ -1,0 +1,9 @@
+# ZOS desktop session. Keep the source restricted to Debian's main component.
+task-xfce-desktop
+lightdm
+network-manager
+sudo
+ca-certificates
+curl
+vim-tiny
+firmware-linux-free
