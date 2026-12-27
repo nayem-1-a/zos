@@ -1,130 +1,99 @@
 # ZOS — System Architecture
 
-**Version:** 0.1  
-**Status:** Prototype Architecture
+**Version:** 0.4  
+**Status:** Architecture proposal and prototype boundary  
+**Targets:** Desktop first; mobile feasibility in parallel
 
-## 1. Overview
+## 1. Purpose
 
-ZOS is designed as a modular, hybrid operating system that aims to provide a unified environment for applications from multiple platforms.
+ZOS is an independent project exploring a unified computing environment for desktop and mobile devices. Its long-term goal is to make applications from different ecosystems easier to discover and use through one coherent experience.
 
-The initial implementation will use the Linux kernel as its foundation.
+ZOS is not a new kernel intended to replace Linux, and it is not currently a bootable operating system. Compatibility is not automatic: each application ecosystem needs its own supported runtime, platform APIs, graphics integration, packaging, and security model.
 
-## 2. Core Architecture
+## 2. Current implementation (0.3 prototype)
 
-ZOS will consist of the following layers:
+The repository currently contains a C++17 user-space prototype built with CMake. It includes:
 
-### Layer 1: ZOS Kernel Foundation
-- Linux kernel
-- Hardware management
-- Memory management
-- Process scheduling
-- Device drivers
-- System security
+- Hardware and host-system information detection.
+- A system status view.
+- An application registry and metadata model.
+- Runtime capability and implementation-status reporting.
+- An interactive command-line desktop shell.
+- Automated CMake/CTest coverage for hardware and core behavior.
 
-### Layer 2: ZOS Core Services
-- Process manager
-- Storage manager
-- Network manager
-- Permission manager
-- System update service
+The prototype runs as a normal program on its host operating system. It does not boot independently, manage kernel processes or memory, provide device drivers, or run Windows, Android, macOS, or iOS applications.
 
-### Layer 3: Universal Runtime Engine
+## 3. Target architecture
 
-This layer will manage application compatibility.
+The proposed system is divided into independently testable layers.
 
-#### Android Runtime
-- APK application support
-- Android runtime integration
-- Application isolation
+### Layer 1: Linux platform foundation
 
-#### Windows Runtime
-- EXE application compatibility
-- Wine integration
-- Windows API compatibility
+The first desktop distribution is expected to use an established Linux distribution and its kernel. This avoids duplicating mature kernel functionality.
 
-#### Linux Runtime
-- Native Linux applications
-- AppImage support
-- Flatpak support
-- Package management
+Responsibilities supplied by the Linux platform include process scheduling, virtual memory, device drivers, filesystems, networking, and kernel security. The base distribution, kernel release policy, and image-building approach remain open decisions.
 
-#### Apple Compatibility
-- Future research into macOS and iOS application compatibility
-- Subject to Apple authorization, licensing and technical limitations
-- Not part of the initial implementation
+### Layer 2: ZOS core and system services
 
-### Layer 4: ZOS Desktop Environment
-- Custom desktop interface
-- Window manager
-- Taskbar
-- Application launcher
-- File manager
-- System settings
-- Notifications
+Planned components include:
 
-### Layer 5: ZOS Ecosystem
-- Universal App Store
-- Application management
-- Cloud synchronization
-- Developer tools
-- Software updates
+- Hardware inventory and system information.
+- Application metadata and launch integration.
+- Storage and network integration.
+- User-facing settings and permission workflows.
+- Update and package orchestration.
 
-## 3. Application Execution Strategy
+Services should have documented interfaces, least-privilege access, and automated tests.
 
-ZOS will use different execution technologies depending on the application platform.
+### Layer 3: Application integration
 
-| Platform | Proposed Technology |
-|---|---|
-| Linux | Native execution |
-| Windows | Wine |
-| Android | Waydroid |
-| macOS | Future authorized compatibility research |
-| iOS | Future authorized compatibility research |
+There will not be one universal executable format. Each ecosystem requires a separate integration and a clearly published compatibility matrix.
 
-## 3.1 Current Prototype Implementation
+| Ecosystem | Candidate approach | Status |
+|---|---|---|
+| Linux | Native Linux applications and package/portal integration | Initial integration target |
+| Windows | Wine/Proton where appropriate | Research; application-specific testing required |
+| Android | Waydroid or another compatible Android environment | Research; depends on kernel, graphics, and session support |
+| macOS/iOS | No implementation commitment | Research only; technical, legal, licensing, and authorization constraints |
 
-The 0.3 desktop prototype includes a hardware detection layer, application
-registry, runtime capability metadata, and an interactive command shell.
+A file extension such as .exe, .apk, or .app alone does not guarantee that an application can run.
 
-Native ZOS applications are modeled as Linux-platform applications. Windows,
-Android, and Apple entries report their implementation status and do not execute
-third-party programs. This separation prevents the prototype from misrepresenting
-compatibility previews as working runtime integrations.
+### Layer 4: ZOS user experience
 
-## 4. Security Architecture
+Planned desktop components include a shell, window management, application launcher, settings, notifications, and file-management integration.
 
-- Application sandboxing
-- User permission management
-- Secure software installation
-- Process isolation
-- System integrity protection
+A separate mobile interface is planned for supported ARM64 devices. Desktop and mobile can share core libraries and application metadata, but hardware integration, user interface, packaging, and runtime support must be adapted to each platform.
 
-## 5. Hardware Architecture
+### Layer 5: Application ecosystem
 
-Initial target:
-- x86_64 computers
-- UEFI boot
-- Desktop and laptop hardware
+Longer-term components may include an application catalogue, developer tools, update distribution, and optional synchronization. Cloud services are not required for the initial system.
 
-Future target:
-- ARM64 devices
-- Mobile hardware
-- Other supported architectures
+## 4. Security principles
 
-## 6. Development Strategy
+- Prefer existing Linux isolation and permission mechanisms.
+- Keep compatibility environments modular and separately maintained.
+- Do not run ordinary applications with administrator privileges.
+- Verify package sources and updates.
+- Minimize data collection.
+- Document threat assumptions and test security boundaries.
 
-ZOS will be developed incrementally.
+## 5. Development sequence
 
-1. Establish a bootable Linux-based foundation.
-2. Develop ZOS desktop environment.
-3. Integrate Linux application support.
-4. Integrate Windows compatibility.
-5. Integrate Android application support.
-6. Develop the ZOS ecosystem.
-7. Research additional platform compatibility.
+1. Keep the C++ prototype reproducible and continuously tested.
+2. Stabilize core interfaces and hardware-information abstractions.
+3. Evaluate Linux base distributions and desktop frameworks using documented criteria.
+4. Produce a reproducible desktop development image.
+5. Integrate and test native Linux application workflows.
+6. Build a separate mobile feasibility prototype.
+7. Evaluate Windows and Android compatibility independently.
+8. Expand hardware support, security testing, and release automation.
 
-## 7. Long-Term Vision
+## 6. Open technical decisions
 
-The long-term goal is to create a unified computing platform that reduces the boundaries between operating system ecosystems.
+The following choices require evidence from prototypes before adoption: base distribution, kernel support policy, desktop framework and display protocol, system-service IPC, package/update system, mobile device support matrix, and compatibility runtime versions.
+
+## 7. Long-term vision
+
+ZOS aims to become a maintainable, secure, modular computing ecosystem across desktop and mobile devices. Every compatibility claim must be backed by reproducible tests and a documented support matrix.
 
 **ZOS — One OS. All Apps. One Ecosystem.**
