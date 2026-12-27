@@ -47,6 +47,10 @@ ctest --test-dir build --output-on-failure
 - `tests`: C++ tests
 - `docs`: architecture, platform, vision, and collaboration documents
 
+## License
+
+Unless a file states otherwise, the original ZOS code in this repository is licensed under the GNU General Public License v2.0 or any later version (GPL-2.0-or-later). See [LICENSE](LICENSE). Third-party components retain their own licenses and notices.
+
 ## Collaboration
 
 ZOS welcomes focused, reviewable contributions. Start with:
