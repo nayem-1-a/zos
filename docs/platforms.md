@@ -73,6 +73,13 @@ Each architecture will have separate build configurations.
 4. Universal runtime
 5. Unified application ecosystem
 
+## 9. Prototype Status
+
+The current desktop prototype supports hardware detection, system status,
+application registration, runtime capability reporting, and interactive shell
+commands. Real desktop window management, Android, Windows, Apple, and mobile
+runtime integrations remain future implementation work.
+
 ## 8. Long-Term Vision
 
 One unified ecosystem for desktop and mobile computing.

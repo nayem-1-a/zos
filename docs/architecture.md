@@ -1,7 +1,7 @@
 # ZOS — System Architecture
 
 **Version:** 0.1  
-**Status:** Initial Architecture Proposal
+**Status:** Prototype Architecture
 
 ## 1. Overview
 
@@ -80,6 +80,16 @@ ZOS will use different execution technologies depending on the application platf
 | Android | Waydroid |
 | macOS | Future authorized compatibility research |
 | iOS | Future authorized compatibility research |
+
+## 3.1 Current Prototype Implementation
+
+The 0.3 desktop prototype includes a hardware detection layer, application
+registry, runtime capability metadata, and an interactive command shell.
+
+Native ZOS applications are modeled as Linux-platform applications. Windows,
+Android, and Apple entries report their implementation status and do not execute
+third-party programs. This separation prevents the prototype from misrepresenting
+compatibility previews as working runtime integrations.
 
 ## 4. Security Architecture
 

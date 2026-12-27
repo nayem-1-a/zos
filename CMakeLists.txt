@@ -5,9 +5,15 @@ project(ZOS VERSION 0.3.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+include(CTest)
 
 add_executable(zos-core
     src/core/main.cpp
+    src/core/application.cpp
+    src/core/desktop.cpp
+    src/core/runtime.cpp
     src/hal/hardware.cpp
 )
 
@@ -22,5 +28,56 @@ else()
     target_compile_options(zos-core PRIVATE
         -Wall
         -Wextra
+        -Wpedantic
     )
+endif()
+
+install(TARGETS zos-core RUNTIME DESTINATION bin)
+
+if(BUILD_TESTING)
+    add_executable(zos-hardware-tests
+        tests/hardware_test.cpp
+        src/hal/hardware.cpp
+    )
+
+    target_include_directories(zos-hardware-tests PRIVATE
+        src/core
+        src/hal
+    )
+
+    if(MSVC)
+        target_compile_options(zos-hardware-tests PRIVATE /W4)
+    else()
+        target_compile_options(zos-hardware-tests PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+        )
+    endif()
+
+    add_executable(zos-core-tests
+        tests/application_test.cpp
+        src/core/application.cpp
+        src/core/runtime.cpp
+        src/core/desktop.cpp
+        src/hal/hardware.cpp
+    )
+
+    target_include_directories(zos-core-tests PRIVATE
+        src/core
+        src/hal
+    )
+
+    if(MSVC)
+        target_compile_options(zos-core-tests PRIVATE /W4)
+    else()
+        target_compile_options(zos-core-tests PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+        )
+    endif()
+
+    add_test(NAME hardware COMMAND zos-hardware-tests)
+    add_test(NAME core COMMAND zos-core-tests)
 endif()

@@ -16,6 +16,9 @@ HardwareInfo detectHardware() {
 
     info.logicalCores =
         std::thread::hardware_concurrency();
+    if (info.logicalCores == 0) {
+        info.logicalCores = 1;
+    }
 
     return info;
 }
