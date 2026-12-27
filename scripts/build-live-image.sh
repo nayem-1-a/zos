@@ -36,6 +36,8 @@ cp -a "$ROOT_DIR/config/." "$WORK_DIR/config/"
 
 cd "$WORK_DIR"
 
+export LB_LIVE_PACKAGES="live-boot"
+
 run_lb config \
   --distribution trixie \
   --architectures amd64 \
