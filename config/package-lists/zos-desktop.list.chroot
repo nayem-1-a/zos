@@ -1,0 +1,13 @@
+# ZOS desktop session. Keep the source restricted to Debian's main component.
+xserver-xorg
+xfce4
+xfce4-terminal
+thunar
+dbus-x11
+lightdm
+network-manager
+sudo
+ca-certificates
+curl
+vim-tiny
+firmware-linux-free

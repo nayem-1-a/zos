@@ -1,0 +1,54 @@
+name: Live image
+
+on:
+  push:
+    paths:
+      - "config/**"
+      - "scripts/build-live-image.sh"
+      - "scripts/test-live-image-qemu.sh"
+      - "docs/adr/**"
+      - "docs/bootable-image.md"
+      - ".github/workflows/live-image.yml"
+  pull_request:
+    paths:
+      - "config/**"
+      - "scripts/build-live-image.sh"
+      - "scripts/test-live-image-qemu.sh"
+      - "docs/adr/**"
+      - "docs/bootable-image.md"
+      - ".github/workflows/live-image.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-boot:
+    name: Build ISO and boot it in QEMU
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install image build and test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes live-build xorriso squashfs-tools qemu-system-x86
+
+      - name: Build clean ZOS live image
+        run: bash scripts/build-live-image.sh
+
+      - name: Boot image in QEMU
+        run: bash scripts/test-live-image-qemu.sh out/live-image/artifacts/zos-trixie-amd64.iso
+
+      - name: Upload ISO and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: zos-trixie-amd64-live-image
+          path: |
+            out/live-image/artifacts/zos-trixie-amd64.iso
+            out/live-image/artifacts/zos-trixie-amd64.iso.sha256
+          if-no-files-found: error
+          retention-days: 14
