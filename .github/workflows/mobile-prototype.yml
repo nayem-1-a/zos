@@ -6,6 +6,7 @@ on:
     paths:
       - "mobile/android/**"
       - "docs/mobile-feasibility.md"
+      - "scripts/test-mobile-emulator.sh"
       - ".github/workflows/mobile-prototype.yml"
   pull_request:
     paths:
@@ -48,7 +49,17 @@ jobs:
       - name: Build ARM64 and x86_64 APK
         working-directory: mobile/android
         run: gradle :app:assembleDebug
+      - name: Install and test APK in Pixel 2 API 35 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: bash scripts/test-mobile-emulator.sh mobile/android/app/build/outputs/apk/debug/app-debug.apk
       - name: Upload debug APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: zos-mobile-preview
