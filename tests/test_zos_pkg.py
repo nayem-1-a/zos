@@ -164,11 +164,11 @@ class PackagePrototypeTests(unittest.TestCase):
         self.assertEqual(self.install().returncode, 0)
         second_manifest = dict(self.manifest)
         second_manifest["version"] = "2.0.0"
-        second_payload = b"second fixture payload\\n"
+        second_payload = b"second fixture payload\n"
         second_manifest["files"] = {
             "bin/demo.txt": hashlib.sha256(second_payload).hexdigest()
         }
-        second_bytes = (json.dumps(second_manifest, separators=(",", ":")) + "\\n").encode()
+        second_bytes = (json.dumps(second_manifest, separators=(",", ":")) + "\n").encode()
         second_package = self.root / "demo-2.zip"
         with zipfile.ZipFile(second_package, "w") as archive:
             archive.writestr("manifest.json", second_bytes)
