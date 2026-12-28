@@ -33,7 +33,7 @@ grep -q 'ZOS Mobile' "$RUNNER_TEMP/zos-ui.xml"
 grep -q 'Shared native core' "$RUNNER_TEMP/zos-ui.xml"
 grep -q 'Refresh device report' "$RUNNER_TEMP/zos-ui.xml"
 
-python3 - "$RUNNER_TEMP/zos-ui.xml" <<'PY'
+read -r x y < <(python3 - "$RUNNER_TEMP/zos-ui.xml" <<'PY'
 import re
 import sys
 from xml.etree import ElementTree as ET
@@ -41,26 +41,13 @@ from xml.etree import ElementTree as ET
 root = ET.parse(sys.argv[1]).getroot()
 for node in root.iter("node"):
     if node.attrib.get("text") == "Refresh device report":
-        bounds = node.attrib.get("bounds", "")
-        match = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds)
-        if not match:
-            raise SystemExit("Refresh button has no valid screen bounds")
-        left, top, right, bottom = map(int, match.groups())
-        print(f"{(left + right) // 2} {(top + bottom) // 2}")
+        bounds = list(map(int, re.findall(r"\\d+", node.attrib["bounds"])))
+        if len(bounds) != 4:
+            raise SystemExit("Refresh button has invalid bounds")
+        print((bounds[0] + bounds[2]) // 2, (bounds[1] + bounds[3]) // 2)
         break
 else:
     raise SystemExit("Refresh button was not exposed in the accessibility tree")
-PY
-read -r x y < <(python3 - "$RUNNER_TEMP/zos-ui.xml" <<'PY'
-import re
-import sys
-from xml.etree import ElementTree as ET
-root = ET.parse(sys.argv[1]).getroot()
-for node in root.iter("node"):
-    if node.attrib.get("text") == "Refresh device report":
-        a = list(map(int, re.findall(r"\d+", node.attrib["bounds"])))
-        print((a[0]+a[2])//2, (a[1]+a[3])//2)
-        break
 PY
 )
 adb shell input tap "$x" "$y"
