@@ -39,8 +39,11 @@ cd "$WORK_DIR"
 # Debian live-build defaults to casper on some Ubuntu build hosts. Select Debian\x27s live-boot stack explicitly.
 export LB_LIVE_PACKAGES="live-boot live-config"
 
+# Force Debian live-build defaults even when the build host is Ubuntu.
+# Ignore host-wide live-build settings so they cannot silently change the image.
 run_lb config \
   --mode debian \
+  --ignore-system-defaults \
   --distribution trixie \
   --architectures amd64 \
   --mirror-bootstrap https://deb.debian.org/debian/ \
@@ -55,11 +58,22 @@ run_lb config \
   --initramfs live-boot \
   --initsystem systemd \
   --archive-areas main \
+  --security false \
   --apt-recommends true \
   --bootappend-live "boot=live components quiet console=ttyS0,115200n8" \
   --iso-application "ZOS Live" \
   --iso-publisher "ZOS Project" \
   --iso-volume "ZOS_LIVE"
+
+# Debian 13 (trixie) uses the "trixie-security" suite. The live-build
+# version on some CI images still generates the obsolete "trixie/updates"
+# security suite, so disable that generated entry and add the current suite
+# explicitly for both image construction and the resulting live system.
+mkdir -p config/archives
+printf '%s\n' 'deb https://security.debian.org/debian-security trixie-security main' \
+  | sudo tee config/archives/zos-security.list.chroot >/dev/null
+printf '%s\n' 'deb https://security.debian.org/debian-security trixie-security main' \
+  | sudo tee config/archives/zos-security.list.binary >/dev/null
 
 run_lb build
 
