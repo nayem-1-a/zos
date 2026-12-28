@@ -39,7 +39,7 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt-get update
-          sudo apt-get install --yes wine wine64 gcc-mingw-w64-x86-64 xvfb xdotool
+          sudo apt-get install --yes wine wine64 gcc-mingw-w64-x86-64 xvfb xdotool openbox
       - name: Compile Windows PE fixture
         run: x86_64-w64-mingw32-gcc tests/runtime-fixtures/wine-hello.c -o /tmp/zos-wine-hello.exe
       - name: Execute fixture through Wine
