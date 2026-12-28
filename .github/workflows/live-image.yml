@@ -50,9 +50,6 @@ jobs:
       - name: Build clean ZOS live image
         run: bash scripts/build-live-image.sh
 
-      - name: Boot image in QEMU
-        run: bash scripts/test-live-image-qemu.sh out/live-image/artifacts/zos-trixie-amd64.iso
-
       - name: Upload ISO and checksum
         uses: actions/upload-artifact@v4
         with:
@@ -62,3 +59,6 @@ jobs:
             out/live-image/artifacts/zos-trixie-amd64.iso.sha256
           if-no-files-found: error
           retention-days: 14
+
+      - name: Boot image in QEMU
+        run: bash scripts/test-live-image-qemu.sh out/live-image/artifacts/zos-trixie-amd64.iso
