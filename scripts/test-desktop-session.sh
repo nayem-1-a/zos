@@ -5,6 +5,7 @@ for binary in xvfb-run dbus-run-session startxfce4 xfwm4 thunar xfce4-terminal x
   command -v "$binary" >/dev/null 2>&1 || { echo "Missing desktop test dependency: $binary" >&2; exit 1; }
 done
 
+export XDG_DATA_DIRS="$PWD/config/includes.chroot/usr/share:/usr/local/share:/usr/share"
 xvfb-run -a dbus-run-session -- bash -Eeuo pipefail -c '
   startxfce4 >/tmp/zos-xfce-session.log 2>&1 &
   session_pid=$!
