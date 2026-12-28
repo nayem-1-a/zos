@@ -33,7 +33,6 @@ if [[ -z "$window_id" ]]; then
   exit 1
 fi
 
-xdotool windowactivate "$window_id"
 xdotool windowclose "$window_id"
 for attempt in $(seq 1 15); do
   if ! kill -0 "$wine_pid" 2>/dev/null; then
