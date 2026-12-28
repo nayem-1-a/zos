@@ -103,6 +103,17 @@ class PackagePrototypeTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("not found", result.stderr)
 
+    def test_truncated_download_is_rejected_without_partial_install(self):
+        interrupted = self.root / "interrupted.zip"
+        original = self.package.read_bytes()
+        interrupted.write_bytes(original[: max(1, len(original) // 2)])
+        result = self.install(interrupted)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("invalid package archive", result.stderr)
+        self.assertFalse((self.install_root / "state/demo.json").exists())
+        versions = self.install_root / "packages/demo"
+        self.assertFalse(versions.exists() and any(versions.iterdir()))
+
     def test_invalid_signature_is_rejected(self):
         bad_signature = self.root / "bad.sig"
         bad_signature.write_bytes(b"not a valid signature")
@@ -148,6 +159,37 @@ class PackagePrototypeTests(unittest.TestCase):
         self.assertFalse(state.exists())
         versions = self.install_root / "packages/demo"
         self.assertFalse(versions.exists() and any(versions.iterdir()))
+
+    def test_rollback_restores_previous_version(self):
+        self.assertEqual(self.install().returncode, 0)
+        second_manifest = dict(self.manifest)
+        second_manifest["version"] = "2.0.0"
+        second_payload = b"second fixture payload\\n"
+        second_manifest["files"] = {
+            "bin/demo.txt": hashlib.sha256(second_payload).hexdigest()
+        }
+        second_bytes = (json.dumps(second_manifest, separators=(",", ":")) + "\\n").encode()
+        second_package = self.root / "demo-2.zip"
+        with zipfile.ZipFile(second_package, "w") as archive:
+            archive.writestr("manifest.json", second_bytes)
+            archive.writestr("bin/demo.txt", second_payload)
+        manifest_path = self.root / "manifest-2.json"
+        manifest_path.write_bytes(second_bytes)
+        second_signature = self.root / "demo-2.sig"
+        subprocess.run(
+            ["openssl", "pkeyutl", "-sign", "-inkey", str(self.private),
+             "-rawin", "-in", str(manifest_path), "-out", str(second_signature)],
+            check=True, capture_output=True,
+        )
+        installed = self.install(second_package, second_signature)
+        self.assertEqual(installed.returncode, 0, installed.stderr)
+        rolled_back = self.run_tool(
+            "rollback", "demo", "--root", str(self.install_root)
+        )
+        self.assertEqual(rolled_back.returncode, 0, rolled_back.stderr)
+        state = json.loads((self.install_root / "state/demo.json").read_text())
+        self.assertEqual(state["current"], "1.0.0")
+        self.assertEqual(state["previous"], "2.0.0")
 
     def test_remove_deactivates_and_keeps_rollback_data(self):
         self.assertEqual(self.install().returncode, 0)
