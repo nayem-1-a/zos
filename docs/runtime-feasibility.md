@@ -12,7 +12,12 @@ Wine translates Windows API calls to host operating-system interfaces; it is not
 
 ### Isolated proof of concept
 
-The CI workflow compiles a tiny Windows PE console fixture using MinGW-w64 and executes it with Wine in the hosted Linux runner. It does not install or execute third-party Windows applications.
+The CI workflow compiles two controlled fixtures using MinGW-w64 and executes them with Wine in the hosted Linux runner:
+
+- A console PE fixture verifies basic process startup and output.
+- A Win32 GUI fixture creates a native window; an Xvfb/xdotool smoke test verifies that the window appears and closes cleanly.
+
+These are runtime integration checks, not third-party application compatibility certification. They do not install or execute downloaded Windows applications.
 
 Manual reproduction on Debian/Ubuntu:
 
