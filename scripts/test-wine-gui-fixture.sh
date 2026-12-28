@@ -7,11 +7,20 @@ if [[ $# -ne 1 || ! -s "$1" ]]; then
 fi
 command -v wine >/dev/null 2>&1 || { echo "Wine is required." >&2; exit 1; }
 command -v xdotool >/dev/null 2>&1 || { echo "xdotool is required." >&2; exit 1; }
+command -v openbox >/dev/null 2>&1 || { echo "openbox is required." >&2; exit 1; }
+
+openbox --sm-disable >/tmp/zos-openbox.log 2>&1 &
+wm_pid=$!
+for attempt in $(seq 1 10); do
+  if kill -0 "$wm_pid" 2>/dev/null; then break; fi
+  sleep 1
+done
 
 WINEDEBUG=-all wine "$1" >/tmp/zos-wine-gui.log 2>&1 &
 wine_pid=$!
 cleanup() {
   kill "$wine_pid" 2>/dev/null || true
+  kill "$wm_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
 
@@ -33,6 +42,7 @@ if [[ -z "$window_id" ]]; then
   exit 1
 fi
 
+xdotool windowactivate "$window_id"
 xdotool windowclose "$window_id"
 for attempt in $(seq 1 15); do
   if ! kill -0 "$wine_pid" 2>/dev/null; then
