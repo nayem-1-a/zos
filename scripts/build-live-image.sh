@@ -40,6 +40,7 @@ cd "$WORK_DIR"
 export LB_LIVE_PACKAGES="live-boot live-config"
 
 run_lb config \
+  --mode debian \
   --distribution trixie \
   --architectures amd64 \
   --mirror-bootstrap https://deb.debian.org/debian/ \
