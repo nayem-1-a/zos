@@ -1,12 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-if ! command -v xvfb-run >/dev/null 2>&1 || ! command -v dbus-run-session >/dev/null 2>&1; then
-  echo "Xvfb and dbus-run-session are required." >&2
-  exit 1
-fi
-for app in startxfce4 xfwm4 thunar xfce4-terminal xfce4-appfinder gtk-launch xdotool; do
-  command -v "$app" >/dev/null 2>&1 || { echo "Missing desktop test dependency: $app" >&2; exit 1; }
+for binary in xvfb-run dbus-run-session startxfce4 xfwm4 thunar xfce4-terminal xfce4-appfinder gtk-launch xdotool pgrep pkill; do
+  command -v "$binary" >/dev/null 2>&1 || { echo "Missing desktop test dependency: $binary" >&2; exit 1; }
 done
 
 xvfb-run -a dbus-run-session -- bash -Eeuo pipefail -c '
@@ -17,6 +13,9 @@ xvfb-run -a dbus-run-session -- bash -Eeuo pipefail -c '
     pkill -x xfce4-appfinder 2>/dev/null || true
     pkill -x thunar 2>/dev/null || true
     pkill -x xfce4-terminal 2>/dev/null || true
+    pkill -x xfce4-session 2>/dev/null || true
+    pkill -x xfwm4 2>/dev/null || true
+    pkill -x xfce4-panel 2>/dev/null || true
   }
   trap cleanup EXIT
 
@@ -32,7 +31,7 @@ xvfb-run -a dbus-run-session -- bash -Eeuo pipefail -c '
     for attempt in $(seq 1 20); do
       window_id="$(xdotool search --onlyvisible --class "$class" 2>/dev/null | head -n1 || true)"
       if [[ -n "$window_id" ]]; then
-        echo "$desktop_id opened window $window_id"
+        echo "$desktop_id opened window $window_id" >&2
         printf "%s" "$window_id"
         return 0
       fi
@@ -43,15 +42,15 @@ xvfb-run -a dbus-run-session -- bash -Eeuo pipefail -c '
     return 1
   }
 
-  files_id="$(launch_and_find zos-files Thunar)"
-  terminal_id="$(launch_and_find zos-terminal Xfce4-terminal)"
-  launcher_id="$(launch_and_find zos-app-launcher Xfce4-appfinder)"
+  files_id="$(launch_and_find zos-files "Thunar")"
+  terminal_id="$(launch_and_find zos-terminal "Xfce4-terminal")"
+  launcher_id="$(launch_and_find zos-app-launcher "Xfce4-appfinder")"
 
   xdotool windowmove "$files_id" 40 40
   xdotool windowsize "$files_id" 800 600
   xdotool windowminimize "$files_id"
   sleep 1
-  if xdotool getwindowgeometry "$files_id" >/dev/null 2>&1 && xdotool search --onlyvisible --class Thunar | grep -qx "$files_id"; then
+  if xdotool search --onlyvisible --class "Thunar" 2>/dev/null | grep -qx "$files_id"; then
     echo "Thunar minimize state was not applied." >&2
     exit 1
   fi
