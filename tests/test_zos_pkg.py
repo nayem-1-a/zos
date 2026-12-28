@@ -191,6 +191,11 @@ class PackagePrototypeTests(unittest.TestCase):
         self.assertEqual(state["current"], "1.0.0")
         self.assertEqual(state["previous"], "2.0.0")
 
+    def test_remove_refuses_host_system_root(self):
+        result = self.run_tool("remove", "demo", "--root", "/usr")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("restricted to a dedicated directory", result.stderr)
+
     def test_remove_deactivates_and_keeps_rollback_data(self):
         self.assertEqual(self.install().returncode, 0)
         result = self.run_tool("remove", "demo", "--root", str(self.install_root))
