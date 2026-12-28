@@ -50,7 +50,7 @@ timeout --signal=TERM 240s "$QEMU_BIN" \
   -smp 2 \
   -kernel "$KERNEL" \
   -initrd "$INITRD" \
-  -append "boot=live components quiet console=ttyS0,115200n8 earlycon=uart,io,0x3f8,115200 systemd.show_status=1" \
+  -append "boot=live components quiet console=ttyS0,115200n8 earlycon=uart,io,0x3f8,115200 systemd.log_target=console systemd.log_level=info systemd.show_status=1" \
   -cdrom "$ISO_PATH" \
   -display none \
   -serial "file:$LOG_FILE" \
@@ -67,9 +67,9 @@ if [[ "$QEMU_STATUS" -ne 124 && "$QEMU_STATUS" -ne 0 ]]; then
 fi
 
 if ! grep -Eq 'Linux version|systemd\[1\]' "$LOG_FILE"; then
-  echo "Error: guest kernel/userspace startup marker was not found in serial output." >&2
+  echo "Error: systemd userspace startup marker was not found in serial output." >&2
   cat "$LOG_FILE" 2>/dev/null || true
   exit 1
 fi
 
-echo "QEMU boot smoke test passed. Guest kernel/userspace startup was observed."
+echo "QEMU boot smoke test passed. Guest systemd userspace startup was observed."
