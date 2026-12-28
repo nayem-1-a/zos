@@ -19,6 +19,7 @@ on:
       - "docs/package-management.md"
       - "tools/zos_pkg.py"
       - "tests/test_desktop_entries.py"
+      - "scripts/test-desktop-session.sh"
       - "tests/test_zos_pkg.py"
       - ".github/workflows/desktop-package-tests.yml"
   workflow_dispatch:
@@ -33,7 +34,7 @@ permissions:
 jobs:
   desktop-and-package-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - name: Download source archive (SHA-256 repository compatibility)
         shell: bash
@@ -48,3 +49,9 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_desktop_entries.py' -v
       - name: Validate fixture package manager
         run: python3 -m unittest discover -s tests -p 'test_zos_pkg.py' -v
+      - name: Install graphical session smoke-test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes dbus-x11 xvfb xdotool xfce4 xfce4-appfinder xfce4-terminal xfwm4 thunar libgtk-3-bin
+      - name: Launch desktop applications and verify window lifecycle
+        run: bash scripts/test-desktop-session.sh
