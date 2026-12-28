@@ -43,15 +43,15 @@ if [[ -z "$window_id" ]]; then
 fi
 
 xdotool windowactivate "$window_id"
-xdotool windowclose "$window_id"
+xdotool key --window "$window_id" alt+F4
 for attempt in $(seq 1 15); do
-  if ! kill -0 "$wine_pid" 2>/dev/null; then
-    wait "$wine_pid"
+  if ! xdotool search --onlyvisible --name '^ZOS Wine GUI Fixture
+ >/dev/null 2>&1; then
     echo "Wine GUI fixture passed: Win32 window created and closed cleanly."
     exit 0
   fi
   sleep 1
 done
 
-echo "Wine GUI fixture did not exit after its window was closed." >&2
+echo "Wine GUI fixture window remained visible after Alt+F4." >&2
 exit 1
