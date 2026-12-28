@@ -9,6 +9,7 @@ on:
       - "docs/package-management.md"
       - "tools/zos_pkg.py"
       - "tests/test_desktop_entries.py"
+      - "scripts/test-desktop-session.sh"
       - "tests/test_zos_pkg.py"
       - ".github/workflows/desktop-package-tests.yml"
   pull_request:
