@@ -27,31 +27,34 @@ xvfb-run -a dbus-run-session -- bash -Eeuo pipefail -c '
   pgrep -x xfwm4 >/dev/null || { cat /tmp/zos-xfce-session.log; echo "Xfce window manager did not start." >&2; exit 1; }
 
   launch_and_find() {
-    local desktop_id="$1" class="$2" window_id=""
+    local desktop_id="$1" process="$2" pid="" window_id=""
     gtk-launch "$desktop_id"
     for attempt in $(seq 1 20); do
-      window_id="$(xdotool search --onlyvisible --class "$class" 2>/dev/null | head -n1 || true)"
+      pid="$(pgrep -n -x "$process" || true)"
+      if [[ -n "$pid" ]]; then
+        window_id="$(xdotool search --onlyvisible --pid "$pid" 2>/dev/null | head -n1 || true)"
+      fi
       if [[ -n "$window_id" ]]; then
-        echo "$desktop_id opened window $window_id" >&2
+        echo "$desktop_id opened window $window_id (pid $pid)" >&2
         printf "%s" "$window_id"
         return 0
       fi
       sleep 1
     done
     cat /tmp/zos-xfce-session.log
-    echo "Desktop entry $desktop_id did not create a visible $class window." >&2
+    echo "Desktop entry $desktop_id did not create a visible window for $process." >&2
     return 1
   }
 
-  files_id="$(launch_and_find zos-files "Thunar")"
-  terminal_id="$(launch_and_find zos-terminal "Xfce4-terminal")"
-  launcher_id="$(launch_and_find zos-app-launcher "Xfce4-appfinder")"
+  files_id="$(launch_and_find zos-files thunar)"
+  terminal_id="$(launch_and_find zos-terminal xfce4-terminal)"
+  launcher_id="$(launch_and_find zos-app-launcher xfce4-appfinder)"
 
   xdotool windowmove "$files_id" 40 40
   xdotool windowsize "$files_id" 800 600
   xdotool windowminimize "$files_id"
   sleep 1
-  if xdotool search --onlyvisible --class "Thunar" 2>/dev/null | grep -qx "$files_id"; then
+  if xdotool search --onlyvisible --pid "$(pgrep -n -x thunar)" 2>/dev/null | grep -qx "$files_id"; then
     echo "Thunar minimize state was not applied." >&2
     exit 1
   fi
