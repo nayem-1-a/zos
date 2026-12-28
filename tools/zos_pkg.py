@@ -225,7 +225,7 @@ def rollback(args):
 
 
 def remove(args):
-    root = pathlib.Path(args.root).expanduser().resolve()
+    root = validate_test_root(args.root)
     state = load_state(root, args.package_id)
     if not state.get("current"):
         raise PackageError(f"package is not active: {args.package_id}")
