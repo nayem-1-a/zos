@@ -62,6 +62,14 @@ The package fixture tool is restricted to a dedicated directory under the system
 
 The Android prototype is an app running inside Android, not a bootable ZOS mobile OS. Wine and Waydroid support must be validated independently for each host and application.
 
+## Cross-platform experience
+
+- [Cross-platform OS feature matrix](docs/os-feature-matrix.md)
+- [Unified ZOS experience specification](docs/unified-experience.md)
+- [Cross-platform feature roadmap](docs/platform-feature-roadmap.md)
+
+These documents map ideas from Windows, Android, Zorin OS, Winux-style Linux desktops, iOS, and macOS into original ZOS capabilities. They distinguish specified features from implemented and validated functionality; they do not claim universal application compatibility.
+
 ## Project layout
 
 - `src/core`: ZOS core application and platform definitions
