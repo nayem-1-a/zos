@@ -10,6 +10,14 @@ The initial graphical image uses Xfce, X11, LightDM, Thunar, and Xfce Terminal. 
 
 Windows, Android, and Apple compatibility are not general-purpose implemented runtimes. See the platform and runtime feasibility notes before making compatibility claims.
 
+## Architecture and project structure
+
+- [Hybrid architecture and kernel evolution](docs/hybrid-architecture.md)
+- [Repository structure and preservation policy](docs/repository-structure.md)
+- [ADR 0002 — Hybrid architecture decision](docs/adr/0002-hybrid-architecture.md)
+
+ZOS starts with the Debian/Linux foundation and evolves its own user-space platform in stages. Independent kernel work remains isolated research; it is not part of the current bootable image.
+
 ## Build the C++ prototype
 
 ZOS uses CMake 3.16 or newer:
