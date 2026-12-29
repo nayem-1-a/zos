@@ -13,6 +13,8 @@ on:
   pull_request:
     paths:
       - "scripts/probe-compat-runtimes.py"
+      - "scripts/test-wine-gui-fixture.sh"
+      - "scripts/test-waydroid-apk.sh"
       - "tests/runtime-fixtures/**"
       - "docs/runtime-feasibility.md"
       - ".github/workflows/runtime-prototypes.yml"
