@@ -24,8 +24,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # Match the repository's existing build workflow, which downloads the
+      # source archive instead of using checkout in this environment.
+      - name: Download source archive
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 "https://codeload.github.com/${GITHUB_REPOSITORY}/legacy.tar.gz/${GITHUB_SHA}" -o "$RUNNER_TEMP/zos-source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/zos-source.tar.gz" --strip-components=1 -C "$GITHUB_WORKSPACE"
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
