@@ -46,6 +46,14 @@ xdotool windowactivate "$window_id"
 xdotool key --window "$window_id" alt+F4
 for attempt in $(seq 1 15); do
   if ! xdotool search --onlyvisible --name '^ZOS Wine GUI Fixture
+    echo "Wine GUI fixture passed: Win32 window created and closed cleanly."
+    exit 0
+  fi
+  sleep 1
+done
+
+echo "Wine GUI fixture window remained visible after Alt+F4." >&2
+exit 1
  >/dev/null 2>&1; then
     echo "Wine GUI fixture passed: Win32 window created and closed cleanly."
     exit 0
