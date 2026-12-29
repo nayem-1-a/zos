@@ -45,7 +45,7 @@ jobs:
       - name: Install image build and test tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes xorriso squashfs-tools qemu-system-x86 debian-archive-keyring
+          sudo apt-get install --yes xorriso squashfs-tools qemu-system-x86 ovmf debian-archive-keyring
           curl --fail --location --retry 3 https://deb.debian.org/debian/pool/main/l/live-build/live-build_20250814_all.deb -o "$RUNNER_TEMP/live-build.deb"
           sudo apt-get install --yes "$RUNNER_TEMP/live-build.deb"
 
