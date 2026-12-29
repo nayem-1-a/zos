@@ -14,7 +14,7 @@ fi
 
 QEMU_BIN="${QEMU_SYSTEM_X86_64:-qemu-system-x86_64}"
 XORRISO_BIN="${XORRISO:-xorriso}"
-for binary in "$QEMU_BIN" "$XORRISO_BIN"; do
+for binary in "$QEMU_BIN" "$XORRISO_BIN" python3; do
   if ! command -v "$binary" >/dev/null 2>&1; then
     echo "Error: required command not found: $binary" >&2
     exit 1
@@ -66,10 +66,8 @@ if [[ "$QEMU_STATUS" -ne 124 && "$QEMU_STATUS" -ne 0 ]]; then
   exit "$QEMU_STATUS"
 fi
 
-if ! grep -Eq 'Linux version|systemd\[1\]' "$LOG_FILE"; then
-  echo "Error: systemd userspace startup marker was not found in serial output." >&2
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if ! python3 "$SCRIPT_DIR/check-qemu-boot-log.py" "$LOG_FILE"; then
   cat "$LOG_FILE" 2>/dev/null || true
   exit 1
 fi
-
-echo "QEMU boot smoke test passed. Guest systemd userspace startup was observed."
