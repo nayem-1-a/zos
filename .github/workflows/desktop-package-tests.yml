@@ -11,6 +11,8 @@ on:
       - "tests/test_desktop_entries.py"
       - "scripts/test-desktop-session.sh"
       - "tests/test_zos_pkg.py"
+      - "tests/test_qemu_boot_log.py"
+      - "scripts/check-qemu-boot-log.py"
       - ".github/workflows/desktop-package-tests.yml"
   pull_request:
     paths:
@@ -21,6 +23,8 @@ on:
       - "tests/test_desktop_entries.py"
       - "scripts/test-desktop-session.sh"
       - "tests/test_zos_pkg.py"
+      - "tests/test_qemu_boot_log.py"
+      - "scripts/check-qemu-boot-log.py"
       - ".github/workflows/desktop-package-tests.yml"
   workflow_dispatch:
 
@@ -45,6 +49,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes python3 openssl
+      - name: Validate QEMU boot log parser
+        run: python3 -m unittest discover -s tests -p 'test_qemu_boot_log.py' -v
       - name: Validate ZOS desktop entries
         run: python3 -m unittest discover -s tests -p 'test_desktop_entries.py' -v
       - name: Validate fixture package manager
