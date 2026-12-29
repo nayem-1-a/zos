@@ -10,7 +10,7 @@ import sys
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 BOOT_MARKER = re.compile(
     r"Linux version|systemd\[1\]|Reached target.*sysinit\.target|^[\w.-]+ login:\s*$",
-    re.IGNORECASE,
+    re.IGNORECASE | re.MULTILINE,
 )
 
 
