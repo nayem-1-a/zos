@@ -13,11 +13,19 @@ enum class PlatformId {
     Apple
 };
 
+enum class CompatibilityStatus {
+    Native,
+    RuntimeSupported,
+    Experimental,
+    Unavailable
+};
+
 struct Application {
     std::string id;
     std::string name;
     PlatformId platform;
     std::string description;
+    CompatibilityStatus compatibility = CompatibilityStatus::Unavailable;
 };
 
 class ApplicationRegistry {
@@ -33,6 +41,7 @@ private:
 };
 
 const char* platformName(PlatformId platform);
+const char* compatibilityStatusName(CompatibilityStatus status);
 
 }
 }

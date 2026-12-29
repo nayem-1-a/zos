@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.16)
 
 project(ZOS VERSION 0.3.0 LANGUAGES CXX)
@@ -15,6 +14,7 @@ add_executable(zos-core
     src/core/desktop.cpp
     src/core/runtime.cpp
     src/core/service.cpp
+    src/core/permission.cpp
     src/hal/hardware.cpp
 )
 
@@ -96,7 +96,24 @@ if(BUILD_TESTING)
         )
     endif()
 
+    add_executable(zos-permission-tests
+        tests/permission_test.cpp
+        src/core/permission.cpp
+    )
+    target_include_directories(zos-permission-tests PRIVATE src/core)
+
+    if(MSVC)
+        target_compile_options(zos-permission-tests PRIVATE /W4)
+    else()
+        target_compile_options(zos-permission-tests PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+        )
+    endif()
+
     add_test(NAME hardware COMMAND zos-hardware-tests)
     add_test(NAME core COMMAND zos-core-tests)
     add_test(NAME services COMMAND zos-service-tests)
+    add_test(NAME permissions COMMAND zos-permission-tests)
 endif()

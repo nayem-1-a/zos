@@ -8,19 +8,22 @@ namespace Core {
 ApplicationRegistry::ApplicationRegistry()
     : applications_{
           {"file-manager", "ZOS Files", PlatformId::Linux,
-           "Browse local files and folders"},
+           "Browse local files and folders", CompatibilityStatus::Native},
           {"terminal", "ZOS Terminal", PlatformId::Linux,
-           "Run ZOS system commands"},
+           "Run ZOS system commands", CompatibilityStatus::Native},
           {"store", "Universal Store", PlatformId::Linux,
-           "Manage applications across supported ecosystems"},
+           "Manage applications across supported ecosystems",
+           CompatibilityStatus::Native},
           {"notes", "ZOS Notes", PlatformId::Linux,
-           "Create and organize simple notes"},
+           "Create and organize simple notes", CompatibilityStatus::Native},
           {"wine-preview", "Windows Compatibility Preview",
            PlatformId::Windows,
-           "Windows runtime integration is a prototype preview"},
+           "Windows runtime integration is a prototype preview",
+           CompatibilityStatus::Experimental},
           {"waydroid-preview", "Android Compatibility Preview",
            PlatformId::Android,
-           "Android runtime integration is a prototype preview"},
+           "Android runtime integration is a prototype preview",
+           CompatibilityStatus::Experimental},
       } {}
 
 std::vector<Application> ApplicationRegistry::applications() const {
@@ -52,6 +55,20 @@ const char* platformName(PlatformId platform) {
         return "Apple";
     }
     return "Unknown";
+}
+
+const char* compatibilityStatusName(CompatibilityStatus status) {
+    switch (status) {
+    case CompatibilityStatus::Native:
+        return "native";
+    case CompatibilityStatus::RuntimeSupported:
+        return "runtime-supported";
+    case CompatibilityStatus::Experimental:
+        return "experimental";
+    case CompatibilityStatus::Unavailable:
+        return "unavailable";
+    }
+    return "unavailable";
 }
 
 }
