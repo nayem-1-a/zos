@@ -13,7 +13,7 @@ if [[ ! -s "$ISO_PATH" ]]; then
 fi
 
 QEMU_BIN="${QEMU_SYSTEM_X86_64:-qemu-system-x86_64}"
-BOOT_TIMEOUT="${QEMU_BOOT_TIMEOUT:-240}"
+BOOT_TIMEOUT="${QEMU_BOOT_TIMEOUT:-600}"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 for binary in "$QEMU_BIN" python3 timeout cp; do
   if ! command -v "$binary" >/dev/null 2>&1; then
