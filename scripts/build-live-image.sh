@@ -52,7 +52,7 @@ run_lb config \
   --mirror-binary https://deb.debian.org/debian/ \
   --mirror-binary-security https://security.debian.org/debian-security/ \
   --binary-images iso-hybrid \
-  --bootloaders "syslinux grub-efi" \
+  --bootloaders "syslinux,grub-efi" \
   --debian-installer false \
   --linux-packages linux-image \
   --linux-flavours amd64 \
