@@ -28,20 +28,26 @@ xvfb-run -a dbus-run-session -- bash -Eeuo pipefail -c '
 
   launch_and_find() {
     local desktop_id="$1" process="$2" pid="" window_id=""
-    gtk-launch "$desktop_id"
+    local launch_log="/tmp/zos-launch-${desktop_id}.log"
+    gtk-launch "$desktop_id" >"$launch_log" 2>&1 &
+    local launcher_pid=$!
     for attempt in $(seq 1 20); do
       pid="$(pgrep -n -x "$process" || true)"
       if [[ -n "$pid" ]]; then
         window_id="$(xdotool search --onlyvisible --pid "$pid" 2>/dev/null | head -n1 || true)"
       fi
       if [[ -n "$window_id" ]]; then
+        kill "$launcher_pid" 2>/dev/null || true
+        wait "$launcher_pid" 2>/dev/null || true
         echo "$desktop_id opened window $window_id (pid $pid)" >&2
         printf "%s" "$window_id"
         return 0
       fi
       sleep 1
     done
-    cat /tmp/zos-xfce-session.log
+    kill "$launcher_pid" 2>/dev/null || true
+    wait "$launcher_pid" 2>/dev/null || true
+    cat "$launch_log" /tmp/zos-xfce-session.log
     echo "Desktop entry $desktop_id did not create a visible window for $process." >&2
     return 1
   }
