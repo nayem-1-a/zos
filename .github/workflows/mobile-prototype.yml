@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   android-arm64-apk:
-    runs-on: ubuntu-latest
+    runs-on: macos-14
     timeout-minutes: 35
     steps:
       - name: Download source archive (SHA-256 repository compatibility)
@@ -52,12 +52,10 @@ jobs:
         run: gradle :app:assembleDebug
       - name: Install and test APK in Pixel 2 API 35 emulator
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           target: google_apis
-          arch: x86_64
+          arch: arm64-v8a
           profile: pixel_2
           disable-animations: true
           script: bash scripts/test-mobile-emulator.sh mobile/android/app/build/outputs/apk/debug/app-debug.apk
