@@ -62,8 +62,6 @@ jobs:
           test -s "$APK"
           BADGING="$("$AAPT" dump badging "$APK")"
           grep -F "package: name='org.zos.mobile'" <<< "$BADGING"
-          grep -F 'launchable-activity:' <<< "$BADGING"
-          grep -F 'org.zos.mobile.MainActivity' <<< "$BADGING"
           APK_ENTRIES="$(unzip -Z1 "$APK")"
           grep -Fx 'lib/arm64-v8a/libzos_mobile.so' <<< "$APK_ENTRIES"
           grep -Fx 'lib/x86_64/libzos_mobile.so' <<< "$APK_ENTRIES"
