@@ -15,7 +15,7 @@ fi
 QEMU_BIN="${QEMU_SYSTEM_X86_64:-qemu-system-x86_64}"
 BOOT_TIMEOUT="${QEMU_BOOT_TIMEOUT:-600}"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-for binary in "$QEMU_BIN" python3 timeout cp; do
+for binary in "$QEMU_BIN" python3 cp; do
   if ! command -v "$binary" >/dev/null 2>&1; then
     echo "Error: required command not found: $binary" >&2
     exit 1
@@ -102,24 +102,39 @@ run_boot_test() {
   fi
 
   echo "Starting full ISO boot test with $firmware firmware..."
+  "$QEMU_BIN" "${qemu_args[@]}" >/dev/null 2>&1 &
+  local qemu_pid=$!
+  local elapsed=0
+  local boot_reached=0
+
+  # Stop QEMU as soon as the serial log proves userspace startup.
+  while (( elapsed < BOOT_TIMEOUT )); do
+    if python3 "$SCRIPT_DIR/check-qemu-boot-log.py" "$log_file" >/dev/null 2>&1; then
+      boot_reached=1
+      break
+    fi
+    if ! kill -0 "$qemu_pid" 2>/dev/null; then
+      break
+    fi
+    sleep 2
+    elapsed=$((elapsed + 2))
+  done
+
+  if kill -0 "$qemu_pid" 2>/dev/null; then
+    kill -TERM "$qemu_pid" 2>/dev/null || true
+  fi
   set +e
-  timeout --signal=TERM "${BOOT_TIMEOUT}s" "$QEMU_BIN" "${qemu_args[@]}"
+  wait "$qemu_pid"
   qemu_status=$?
   set -e
 
-  # A timeout is expected: QEMU is intentionally left running after the
-  # guest reaches userspace. Any other non-zero exit is an emulator failure.
-  if [[ "$qemu_status" -ne 124 && "$qemu_status" -ne 0 ]]; then
-    echo "Error: QEMU $firmware boot exited with status $qemu_status" >&2
-    cat "$log_file" 2>/dev/null || true
-    return "$qemu_status"
-  fi
-
-  if ! python3 "$SCRIPT_DIR/check-qemu-boot-log.py" "$log_file"; then
-    echo "Error: $firmware firmware did not reach the Linux userspace boot marker." >&2
+  if [[ "$boot_reached" -ne 1 ]]; then
+    echo "Error: $firmware firmware did not reach the Linux userspace boot marker (QEMU status: $qemu_status)." >&2
     cat "$log_file" 2>/dev/null || true
     return 1
   fi
+
+  python3 "$SCRIPT_DIR/check-qemu-boot-log.py" "$log_file"
 
   echo "$firmware ISO boot test passed."
 }
