@@ -49,7 +49,7 @@ Install QEMU's x86_64 system emulator, then run:
 bash scripts/test-live-image-qemu.sh out/live-image/artifacts/zos-trixie-amd64.iso
 ```
 
-The smoke test boots the ISO with a serial console, waits for the guest kernel/userspace to start, and checks the captured boot log. A successful smoke test proves that the image boots far enough to start Linux userspace; it does not by itself prove that every graphical desktop feature or physical device works.
+The smoke test boots the ISO with a serial console, waits for the guest kernel/userspace to start, and checks the captured boot log with `scripts/check-qemu-boot-log.py`. The validator strips ANSI color sequences before checking for a Linux kernel, systemd startup, the `sysinit.target` milestone, or a login prompt. Unit tests cover colored systemd output and negative cases. A successful smoke test proves that the image boots far enough to start Linux userspace; it does not by itself prove that every graphical desktop feature or physical device works.
 
 For a manual graphical check, start QEMU with a display:
 
