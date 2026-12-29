@@ -46,7 +46,7 @@ if [[ "$QEMU_STATUS" -ne 124 && "$QEMU_STATUS" -ne 0 ]]; then
   exit "$QEMU_STATUS"
 fi
 
-if ! grep -aEq 'Linux version|systemd\\[1\\]|Reached target.*sysinit\\.target|debian login:' "$LOG_FILE"; then
+if ! grep -aEq 'Linux version|systemd\[1\]|Reached target.*sysinit\.target|debian login:' "$LOG_FILE"; then
   echo "Error: guest kernel/userspace startup marker was not found in serial output." >&2
   cat "$LOG_FILE" 2>/dev/null || true
   exit 1
