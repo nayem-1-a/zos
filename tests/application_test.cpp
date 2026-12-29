@@ -26,6 +26,19 @@ int main() {
                       "terminal application should be registered");
     passed &= require(registry.find("missing") == nullptr,
                       "unknown applications should not be found");
+    passed &= require(
+        registry.find("terminal")->compatibility ==
+            ZOS::Core::CompatibilityStatus::Native,
+        "native Linux apps should be labelled native");
+    passed &= require(
+        registry.find("wine-preview")->compatibility ==
+            ZOS::Core::CompatibilityStatus::Experimental,
+        "unverified Windows integration must be labelled experimental");
+    passed &= require(
+        std::string(ZOS::Core::compatibilityStatusName(
+            ZOS::Core::CompatibilityStatus::RuntimeSupported)) ==
+            "runtime-supported",
+        "compatibility status labels should be stable");
 
     const auto linux = ZOS::Core::runtimeCapability(
         ZOS::Core::PlatformId::Linux);
