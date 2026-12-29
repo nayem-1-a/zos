@@ -8,7 +8,7 @@
 
 ZOS is an independent project exploring a unified computing environment for desktop and mobile devices. Its long-term goal is to make applications from different ecosystems easier to discover and use through one coherent experience.
 
-ZOS is not a new kernel intended to replace Linux. The C++ prototype and first desktop image are separate milestones. Compatibility is not automatic: each application ecosystem needs its own supported runtime, platform APIs, graphics integration, packaging, and security model.
+ZOS follows a staged hybrid strategy: it starts with a maintained Linux distribution and upstream Linux kernel, then builds ZOS-owned user-space services, HAL interfaces, framework, and device experiences. Kernel independence is a long-term research track, not a current implementation claim. The C++ prototype and first desktop image are separate milestones. Compatibility is not automatic: each application ecosystem needs its own supported runtime, platform APIs, graphics integration, packaging, and security model. See [Hybrid Architecture](hybrid-architecture.md) and [ADR 0002](adr/0002-hybrid-architecture.md).
 
 ## 2. Current implementation
 
@@ -90,6 +90,7 @@ Longer-term components may include an application catalogue, developer tools, up
 5. Build a separate mobile feasibility prototype.
 6. Evaluate Windows and Android compatibility independently.
 7. Expand hardware support, security testing, and release automation.
+8. Keep kernel independence experiments isolated until a separately reviewed production decision is justified.
 
 ## 6. Open technical decisions
 
