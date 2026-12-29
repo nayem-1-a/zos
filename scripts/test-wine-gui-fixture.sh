@@ -41,7 +41,7 @@ if [[ -z "$window_id" ]]; then
 fi
 
 xdotool windowactivate --sync "$window_id"
-xdotool key --window "$window_id" alt+F4
+xdotool key --clearmodifiers alt+F4
 
 for attempt in $(seq 1 15); do
   if ! xdotool search --onlyvisible --name '^ZOS Wine GUI Fixture$' >/dev/null 2>&1; then
