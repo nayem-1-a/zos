@@ -49,9 +49,9 @@ Install QEMU's x86_64 system emulator, then run:
 bash scripts/test-live-image-qemu.sh out/live-image/artifacts/zos-trixie-amd64.iso
 ```
 
-The smoke test boots the ISO with a serial console, waits for the guest kernel/userspace to start, and checks the captured boot log with `scripts/check-qemu-boot-log.py`. The validator strips ANSI color sequences before checking for a Linux kernel, systemd startup, the `sysinit.target` milestone, or a login prompt. Unit tests cover colored systemd output and negative cases. A successful smoke test proves that the image boots far enough to start Linux userspace; it does not by itself prove that every graphical desktop feature or physical device works.
+The existing kernel smoke test extracts the kernel/initramfs from the ISO and attaches the ISO as media. It verifies the live-root path but bypasses the ISO firmware bootloader. The additional full-ISO test below exercises the actual boot catalog and bootloader.
 
-For a manual graphical check, start QEMU with a display:
+### Full ISO BIOS and UEFI firmware test\n\nInstall `qemu-system-x86` and `ovmf`, then run:\n\n```sh\nbash scripts/test-live-image-firmware-qemu.sh out/live-image/artifacts/zos-trixie-amd64.iso\n```\n\nThe script boots the ISO as a CD-ROM twice: first with QEMU's SeaBIOS PC firmware, then with UEFI/OVMF firmware. It does not pass `-kernel` or `-initrd`, so the firmware must discover and execute the bootloader from the ISO. Each guest must reach the serial Linux/systemd startup marker. Set `OVMF_CODE` and `OVMF_VARS` to override the standard OVMF firmware paths, or `QEMU_BOOT_TIMEOUT` to change the per-boot timeout. The UEFI variables file is copied to a temporary directory so the test does not mutate the system firmware template.\n\nThis validates firmware-to-ISO-bootloader-to-Linux startup in QEMU; it is not a substitute for physical hardware testing or graphical desktop testing.\n\nFor a manual graphical check, start QEMU with a display:
 
 ```sh
 qemu-system-x86_64 -m 2048 -smp 2 \
