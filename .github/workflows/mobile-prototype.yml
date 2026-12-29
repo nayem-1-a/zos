@@ -12,6 +12,7 @@ on:
     paths:
       - "mobile/android/**"
       - "docs/mobile-feasibility.md"
+      - "scripts/test-mobile-emulator.sh"
       - ".github/workflows/mobile-prototype.yml"
   workflow_dispatch:
 
