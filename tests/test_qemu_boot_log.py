@@ -24,7 +24,7 @@ class QemuBootLogTests(unittest.TestCase):
         self.assertTrue(MODULE.has_boot_marker(log))
 
     def test_accepts_login_prompt(self):
-        self.assertTrue(MODULE.has_boot_marker("zos-live login:"))
+        self.assertTrue(MODULE.has_boot_marker("Starting services...\nzos-live login:\n"))
 
     def test_rejects_unrelated_or_incomplete_log(self):
         self.assertFalse(MODULE.has_boot_marker("Starting kernel...\nLoading initramfs..."))
