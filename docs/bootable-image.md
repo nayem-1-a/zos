@@ -21,7 +21,7 @@ On Debian/Ubuntu, install the build tools with:
 
 ```sh
 sudo apt-get update
-sudo apt-get install --yes live-build xorriso squashfs-tools debian-archive-keyring
+sudo apt-get install --yes live-build xorriso squashfs-tools debian-archive-keyring qemu-system-x86 ovmf
 ```
 
 ## Clean build
@@ -51,7 +51,19 @@ bash scripts/test-live-image-qemu.sh out/live-image/artifacts/zos-trixie-amd64.i
 
 The existing kernel smoke test extracts the kernel/initramfs from the ISO and attaches the ISO as media. It verifies the live-root path but bypasses the ISO firmware bootloader. The additional full-ISO test below exercises the actual boot catalog and bootloader.
 
-### Full ISO BIOS and UEFI firmware test\n\nInstall `qemu-system-x86` and `ovmf`, then run:\n\n```sh\nbash scripts/test-live-image-firmware-qemu.sh out/live-image/artifacts/zos-trixie-amd64.iso\n```\n\nThe script boots the ISO as a CD-ROM twice: first with QEMU's SeaBIOS PC firmware, then with UEFI/OVMF firmware. It does not pass `-kernel` or `-initrd`, so the firmware must discover and execute the bootloader from the ISO. Each guest must reach the serial Linux/systemd startup marker. Set `OVMF_CODE` and `OVMF_VARS` to override the standard OVMF firmware paths, or `QEMU_BOOT_TIMEOUT` to change the per-boot timeout. The UEFI variables file is copied to a temporary directory so the test does not mutate the system firmware template.\n\nThis validates firmware-to-ISO-bootloader-to-Linux startup in QEMU; it is not a substitute for physical hardware testing or graphical desktop testing.\n\nFor a manual graphical check, start QEMU with a display:
+### Full ISO BIOS and UEFI firmware test
+
+Install `qemu-system-x86` and `ovmf`, then run:
+
+```sh
+bash scripts/test-live-image-firmware-qemu.sh out/live-image/artifacts/zos-trixie-amd64.iso
+```
+
+The script boots the ISO as a CD-ROM twice: first with QEMU's SeaBIOS PC firmware, then with UEFI/OVMF firmware. It does not pass `-kernel` or `-initrd`, so the firmware must discover and execute the bootloader from the ISO. Each guest must reach the serial Linux/systemd startup marker. Set `OVMF_CODE` and `OVMF_VARS` to override the standard OVMF firmware paths, or `QEMU_BOOT_TIMEOUT` to change the per-boot timeout. The UEFI variables file is copied to a temporary directory so the test does not mutate the system firmware template.
+
+This validates firmware-to-ISO-bootloader-to-Linux startup in QEMU; it is not a substitute for physical hardware testing or graphical desktop testing.
+
+For a manual graphical check, start QEMU with a display:
 
 ```sh
 qemu-system-x86_64 -m 2048 -smp 2 \
@@ -62,7 +74,7 @@ Choose the live/default boot entry and confirm that the Xfce desktop appears. Do
 
 ## CI
 
-The `Live image` GitHub Actions workflow installs the Debian archive keyring, builds the ISO on Ubuntu using explicit Debian mirrors, runs the QEMU boot smoke test, and uploads the ISO and checksum as workflow artifacts. The C++ cross-platform build workflow remains separate.
+The `Live image` GitHub Actions workflow installs the Debian archive keyring, QEMU, and OVMF; builds the ISO on Ubuntu using explicit Debian mirrors; runs both the direct-kernel live-root smoke test and full-ISO SeaBIOS/UEFI boot tests; and uploads the ISO and checksum as workflow artifacts. The C++ cross-platform build workflow remains separate.
 
 ## Rebuild and verification notes
 
