@@ -18,6 +18,7 @@ add_executable(zos-core
     src/core/notification.cpp
     src/core/settings.cpp
     src/core/workspace.cpp
+    src/core/focus.cpp
     src/hal/hardware.cpp
 )
 
@@ -158,4 +159,16 @@ if(BUILD_TESTING)
         target_compile_options(zos-workspace-tests PRIVATE -Wall -Wextra -Wpedantic)
     endif()
     add_test(NAME workspaces COMMAND zos-workspace-tests)
+
+    add_executable(zos-focus-tests
+        tests/focus_test.cpp
+        src/core/focus.cpp
+    )
+    target_include_directories(zos-focus-tests PRIVATE src/core)
+    if(MSVC)
+        target_compile_options(zos-focus-tests PRIVATE /W4)
+    else()
+        target_compile_options(zos-focus-tests PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    add_test(NAME focus COMMAND zos-focus-tests)
 endif()
