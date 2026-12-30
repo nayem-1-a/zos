@@ -26,6 +26,16 @@ int main() {
                       "terminal application should be registered");
     passed &= require(registry.find("missing") == nullptr,
                       "unknown applications should not be found");
+    passed &= require(registry.search("terminal").size() == 1,
+                      "launcher search should find app names and IDs");
+    passed &= require(registry.search("FILES").size() == 1,
+                      "launcher search should be case-insensitive");
+    passed &= require(registry.search("compatibility").size() == 2,
+                      "launcher search should include app descriptions");
+    passed &= require(registry.search("").size() == registry.size(),
+                      "empty search should return the full app catalogue");
+    passed &= require(registry.search("no-such-app").empty(),
+                      "unmatched search should return no applications");
     passed &= require(
         registry.find("terminal")->compatibility ==
             ZOS::Core::CompatibilityStatus::Native,
