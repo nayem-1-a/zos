@@ -17,6 +17,7 @@ add_executable(zos-core
     src/core/permission.cpp
     src/core/notification.cpp
     src/core/settings.cpp
+    src/core/workspace.cpp
     src/hal/hardware.cpp
 )
 
@@ -145,4 +146,16 @@ if(BUILD_TESTING)
         target_compile_options(zos-settings-tests PRIVATE -Wall -Wextra -Wpedantic)
     endif()
     add_test(NAME settings COMMAND zos-settings-tests)
+
+    add_executable(zos-workspace-tests
+        tests/workspace_test.cpp
+        src/core/workspace.cpp
+    )
+    target_include_directories(zos-workspace-tests PRIVATE src/core)
+    if(MSVC)
+        target_compile_options(zos-workspace-tests PRIVATE /W4)
+    else()
+        target_compile_options(zos-workspace-tests PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    add_test(NAME workspaces COMMAND zos-workspace-tests)
 endif()
