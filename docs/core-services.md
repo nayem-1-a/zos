@@ -51,6 +51,17 @@ Source: `src/core/workspace.hpp`, `src/core/workspace.cpp`.
 
 This is a portable workspace-state model. It does not yet control real desktop windows, persist layouts or integrate with a compositor/window manager.
 
+## Focus Manager
+
+Source: `src/core/focus.hpp`, `src/core/focus.cpp`.
+
+- Supports named focus profiles with app allowlists.
+- Suppresses ordinary app notifications while a profile is active.
+- Allows critical notifications only when the active profile permits them.
+- Supports profile activation and deactivation.
+
+This is a notification policy model only. It does not yet schedule focus sessions, integrate with the desktop/mobile UI, or control host notification services.
+
 ## Platform identity
 
 The core platform identity enum distinguishes Linux, Windows, Android, iOS and macOS. This is a classification model, not an application compatibility claim. Linux is the native prototype target; other runtimes remain unavailable or experimental until a named adapter and reproducible tests prove support.
