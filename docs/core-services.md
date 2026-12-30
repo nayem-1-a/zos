@@ -29,6 +29,16 @@ Source: `src/core/settings.hpp`, `src/core/settings.cpp`.
 
 The current store is in-memory. Persistence, migration between schema versions, encryption, synchronization and GUI settings pages are not implemented.
 
+## Workspace Manager
+
+Source: `src/core/workspace.hpp`, `src/core/workspace.cpp`.
+
+- Starts with one active workspace and supports create, rename, activate and remove.
+- Assigns an app ID to one workspace at a time and can remove it from all workspaces.
+- Rejects invalid IDs, duplicate names and removal of the active or final workspace.
+
+This is a portable workspace-state model. It does not yet control real desktop windows, persist layouts or integrate with a compositor/window manager.
+
 ## Platform identity
 
 The core platform identity enum distinguishes Linux, Windows, Android, iOS and macOS. This is a classification model, not an application compatibility claim. Linux is the native prototype target; other runtimes remain unavailable or experimental until a named adapter and reproducible tests prove support.
