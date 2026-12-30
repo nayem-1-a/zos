@@ -72,6 +72,7 @@ The Android prototype is an app running inside Android, not a bootable ZOS mobil
 
 ## Cross-platform experience
 
+- [Detailed six-platform feature catalogue](docs/platform-feature-catalogue.md)
 - [Cross-platform OS feature matrix](docs/os-feature-matrix.md)
 - [Unified ZOS experience specification](docs/unified-experience.md)
 - [Cross-platform feature roadmap](docs/platform-feature-roadmap.md)
