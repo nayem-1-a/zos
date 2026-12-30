@@ -51,8 +51,10 @@ const char* platformName(PlatformId platform) {
         return "Windows";
     case PlatformId::Android:
         return "Android";
-    case PlatformId::Apple:
-        return "Apple";
+    case PlatformId::IOS:
+        return "iOS";
+    case PlatformId::MacOS:
+        return "macOS";
     }
     return "Unknown";
 }
