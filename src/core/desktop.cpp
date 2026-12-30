@@ -48,9 +48,10 @@ bool DesktopShell::executeCommand(const std::string& command,
     }
 
     const bool hasExtraArgument = static_cast<bool>(parser >> extra);
-    if (action == "open") {
+    if (action == "open" || action == "search") {
         if (argument.empty() || hasExtraArgument) {
-            output << "Usage: open <app-id>\n";
+            output << (action == "open" ? "Usage: open <app-id>\n"
+                                        : "Usage: search <query>\n");
             return true;
         }
     } else if (action == "help" || action == "status" ||
@@ -70,6 +71,7 @@ bool DesktopShell::executeCommand(const std::string& command,
         output << "Commands:\n";
         output << "  status              Show system information\n";
         output << "  apps                List registered applications\n";
+        output << "  search <query>      Search application names and descriptions\n";
         output << "  runtimes            Show compatibility status\n";
         output << "  open <app-id>       Inspect an application entry\n";
         output << "  clear               Clear this shell\n";
@@ -95,13 +97,25 @@ bool DesktopShell::executeCommand(const std::string& command,
             PlatformId::Linux,
             PlatformId::Windows,
             PlatformId::Android,
-            PlatformId::Apple
+            PlatformId::IOS,
+            PlatformId::MacOS
         };
         for (const auto platform : platforms) {
             const auto capability = runtimeCapability(platform);
             output << "  " << platformName(platform) << ": "
                    << capability.status << "\n";
         }
+        return true;
+    }
+    if (action == "search") {
+        const auto matches = registry_.search(argument);
+        output << "Application search results for '" << argument << "':\n";
+        for (const auto& application : matches) {
+            output << "  " << application.id << " - " << application.name
+                   << " [" << compatibilityStatusName(application.compatibility)
+                   << "]\n";
+        }
+        if (matches.empty()) output << "  No applications found.\n";
         return true;
     }
     if (action == "open") {

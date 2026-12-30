@@ -13,8 +13,10 @@ RuntimeCapability runtimeCapability(PlatformId platform) {
         return {platform, false, "Compatibility preview only"};
     case PlatformId::Android:
         return {platform, false, "Compatibility preview only"};
-    case PlatformId::Apple:
-        return {platform, false, "Research required; not available"};
+    case PlatformId::IOS:
+        return {platform, false, "Apple mobile compatibility is not available"};
+    case PlatformId::MacOS:
+        return {platform, false, "Apple desktop compatibility is not available"};
     }
     return {platform, false, "Unknown"};
 }

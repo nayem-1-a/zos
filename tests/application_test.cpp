@@ -26,6 +26,16 @@ int main() {
                       "terminal application should be registered");
     passed &= require(registry.find("missing") == nullptr,
                       "unknown applications should not be found");
+    passed &= require(registry.search("terminal").size() == 1,
+                      "launcher search should find app names and IDs");
+    passed &= require(registry.search("FILES").size() == 1,
+                      "launcher search should be case-insensitive");
+    passed &= require(registry.search("compatibility").size() == 2,
+                      "launcher search should include app descriptions");
+    passed &= require(registry.search("").size() == registry.size(),
+                      "empty search should return the full app catalogue");
+    passed &= require(registry.search("no-such-app").empty(),
+                      "unmatched search should return no applications");
     passed &= require(
         registry.find("terminal")->compatibility ==
             ZOS::Core::CompatibilityStatus::Native,
@@ -49,6 +59,20 @@ int main() {
         ZOS::Core::PlatformId::Windows);
     passed &= require(!windows.available,
                       "Windows compatibility must remain unavailable");
+    const auto android = ZOS::Core::runtimeCapability(
+        ZOS::Core::PlatformId::Android);
+    passed &= require(!android.available,
+                      "Android host compatibility must remain experimental");
+    const auto ios = ZOS::Core::runtimeCapability(
+        ZOS::Core::PlatformId::IOS);
+    passed &= require(!ios.available && std::string(ZOS::Core::platformName(
+                          ZOS::Core::PlatformId::IOS)) == "iOS",
+                      "iOS must have a distinct unavailable platform label");
+    const auto macos = ZOS::Core::runtimeCapability(
+        ZOS::Core::PlatformId::MacOS);
+    passed &= require(!macos.available && std::string(ZOS::Core::platformName(
+                          ZOS::Core::PlatformId::MacOS)) == "macOS",
+                      "macOS must have a distinct unavailable platform label");
 
     const ZOS::HAL::HardwareInfo hardware{"x86_64", "Linux", 4};
     ZOS::Core::DesktopShell shell(hardware);
@@ -67,6 +91,20 @@ int main() {
     passed &= require(output.str().find("does not accept arguments") !=
                           std::string::npos,
                       "commands without parameters should reject extra arguments");
+
+    output.str("");
+    output.clear();
+    passed &= require(shell.executeCommand("search terminal", output),
+                      "search command should keep the shell running");
+    passed &= require(output.str().find("ZOS Terminal") != std::string::npos,
+                      "search command should display matching applications");
+
+    output.str("");
+    output.clear();
+    passed &= require(shell.executeCommand("search unknown", output),
+                      "unmatched search should keep the shell running");
+    passed &= require(output.str().find("No applications found") != std::string::npos,
+                      "search should clearly report no matches");
 
     output.str("");
     output.clear();

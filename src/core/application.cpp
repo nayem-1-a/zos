@@ -1,6 +1,7 @@
 #include "application.hpp"
 
 #include <algorithm>
+#include <cctype>
 
 namespace ZOS {
 namespace Core {
@@ -39,6 +40,24 @@ const Application* ApplicationRegistry::find(const std::string& id) const {
     return result == applications_.end() ? nullptr : &*result;
 }
 
+std::vector<Application> ApplicationRegistry::search(
+    const std::string& query) const {
+    std::string needle = query;
+    std::transform(needle.begin(), needle.end(), needle.begin(),
+                   [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+    std::vector<Application> matches;
+    for (const auto& application : applications_) {
+        std::string haystack = application.id + " " + application.name + " " +
+                               application.description;
+        std::transform(haystack.begin(), haystack.end(), haystack.begin(),
+                       [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+        if (needle.empty() || haystack.find(needle) != std::string::npos) {
+            matches.push_back(application);
+        }
+    }
+    return matches;
+}
+
 std::size_t ApplicationRegistry::size() const {
     return applications_.size();
 }
@@ -51,8 +70,10 @@ const char* platformName(PlatformId platform) {
         return "Windows";
     case PlatformId::Android:
         return "Android";
-    case PlatformId::Apple:
-        return "Apple";
+    case PlatformId::IOS:
+        return "iOS";
+    case PlatformId::MacOS:
+        return "macOS";
     }
     return "Unknown";
 }
