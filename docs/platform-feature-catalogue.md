@@ -102,7 +102,7 @@ Status meanings: **Prototype** = limited code exists; **Specified** = design exi
 The six inspiration sets converge on these independent ZOS services:
 
 1. **ZOS Shell:** adaptive desktop, tablet and mobile shells.
-2. **ZOS Launcher and Search:** app/file/settings/action search.
+2. **ZOS Launcher and Search:** portable case-insensitive app catalogue search prototype; file/settings/action search and graphical UI remain pending.
 3. **ZOS Window & Workspace Manager:** portable workspace-state prototype; real window placement, snapping and compositor integration remain pending.
 4. **ZOS Files:** local files, removable storage, sharing and mount state.
 5. **ZOS Control Centre:** display, network, audio, power, privacy and accessibility.
