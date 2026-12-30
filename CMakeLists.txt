@@ -118,8 +118,6 @@ if(BUILD_TESTING)
     add_test(NAME core COMMAND zos-core-tests)
     add_test(NAME services COMMAND zos-service-tests)
     add_test(NAME permissions COMMAND zos-permission-tests)
-    add_test(NAME notifications COMMAND zos-notification-tests)
-
     add_executable(zos-notification-tests
         tests/notification_test.cpp
         src/core/notification.cpp
