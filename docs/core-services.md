@@ -4,6 +4,8 @@ This document describes the current portable C++17 service prototypes. They are 
 
 ## Application Catalogue Search
 
+The CLI exposes this primitive through `search <query>`; it is not yet a graphical launcher.
+
 Source: `src/core/application.hpp`, `src/core/application.cpp`.
 
 - Search matches application IDs, names and descriptions.
