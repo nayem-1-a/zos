@@ -50,7 +50,8 @@ bool DesktopShell::executeCommand(const std::string& command,
     const bool hasExtraArgument = static_cast<bool>(parser >> extra);
     if (action == "open" || action == "search") {
         if (argument.empty() || hasExtraArgument) {
-            output << "Usage: " << action << " <query>\n";
+            output << (action == "open" ? "Usage: open <app-id>\n"
+                                        : "Usage: search <query>\n");
             return true;
         }
     } else if (action == "help" || action == "status" ||
