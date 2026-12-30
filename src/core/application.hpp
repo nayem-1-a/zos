@@ -35,6 +35,7 @@ public:
 
     std::vector<Application> applications() const;
     const Application* find(const std::string& id) const;
+    std::vector<Application> search(const std::string& query) const;
     std::size_t size() const;
 
 private:
