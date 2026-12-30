@@ -94,6 +94,20 @@ int main() {
 
     output.str("");
     output.clear();
+    passed &= require(shell.executeCommand("search terminal", output),
+                      "search command should keep the shell running");
+    passed &= require(output.str().find("ZOS Terminal") != std::string::npos,
+                      "search command should display matching applications");
+
+    output.str("");
+    output.clear();
+    passed &= require(shell.executeCommand("search unknown", output),
+                      "unmatched search should keep the shell running");
+    passed &= require(output.str().find("No applications found") != std::string::npos,
+                      "search should clearly report no matches");
+
+    output.str("");
+    output.clear();
     passed &= require(shell.executeCommand("open terminal extra", output),
                       "invalid open arguments should not exit the shell");
     passed &= require(output.str().find("Usage: open <app-id>") !=
