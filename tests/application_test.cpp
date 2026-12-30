@@ -49,6 +49,20 @@ int main() {
         ZOS::Core::PlatformId::Windows);
     passed &= require(!windows.available,
                       "Windows compatibility must remain unavailable");
+    const auto android = ZOS::Core::runtimeCapability(
+        ZOS::Core::PlatformId::Android);
+    passed &= require(!android.available,
+                      "Android host compatibility must remain experimental");
+    const auto ios = ZOS::Core::runtimeCapability(
+        ZOS::Core::PlatformId::IOS);
+    passed &= require(!ios.available && std::string(ZOS::Core::platformName(
+                          ZOS::Core::PlatformId::IOS)) == "iOS",
+                      "iOS must have a distinct unavailable platform label");
+    const auto macos = ZOS::Core::runtimeCapability(
+        ZOS::Core::PlatformId::MacOS);
+    passed &= require(!macos.available && std::string(ZOS::Core::platformName(
+                          ZOS::Core::PlatformId::MacOS)) == "macOS",
+                      "macOS must have a distinct unavailable platform label");
 
     const ZOS::HAL::HardwareInfo hardware{"x86_64", "Linux", 4};
     ZOS::Core::DesktopShell shell(hardware);
