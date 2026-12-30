@@ -10,7 +10,8 @@ enum class PlatformId {
     Linux,
     Windows,
     Android,
-    Apple
+    IOS,
+    MacOS
 };
 
 enum class CompatibilityStatus {
