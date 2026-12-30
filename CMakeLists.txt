@@ -15,6 +15,7 @@ add_executable(zos-core
     src/core/runtime.cpp
     src/core/service.cpp
     src/core/permission.cpp
+    src/core/notification.cpp
     src/hal/hardware.cpp
 )
 
@@ -116,4 +117,20 @@ if(BUILD_TESTING)
     add_test(NAME core COMMAND zos-core-tests)
     add_test(NAME services COMMAND zos-service-tests)
     add_test(NAME permissions COMMAND zos-permission-tests)
+
+    add_executable(zos-notification-tests
+        tests/notification_test.cpp
+        src/core/notification.cpp
+    )
+    target_include_directories(zos-notification-tests PRIVATE src/core)
+    if(MSVC)
+        target_compile_options(zos-notification-tests PRIVATE /W4)
+    else()
+        target_compile_options(zos-notification-tests PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+        )
+    endif()
+    add_test(NAME notifications COMMAND zos-notification-tests)
 endif()
