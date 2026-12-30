@@ -49,10 +49,12 @@ int main() {
     passed &= require(!manager.rename(study, "Work"),
                       "duplicate workspace names should be rejected");
     passed &= require(manager.activate(1), "default workspace can be activated");
-    passed &= require(manager.remove(study), "inactive workspace can be removed");
-    passed &= require(!manager.find(study), "removed workspace should disappear");
     passed &= require(manager.removeApp("org.zos.editor"),
                       "app can be removed from all workspaces");
+    passed &= require(manager.find(study)->appIds.empty(),
+                      "removed app should no longer be assigned");
+    passed &= require(manager.remove(study), "inactive workspace can be removed");
+    passed &= require(!manager.find(study), "removed workspace should disappear");
     if (passed) std::cout << "ZOS workspace tests passed.\n";
     return passed ? 0 : 1;
 }
