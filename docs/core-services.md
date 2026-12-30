@@ -2,6 +2,16 @@
 
 This document describes the current portable C++17 service prototypes. They are policy and schema components, not native OS integrations.
 
+## Application Catalogue Search
+
+Source: `src/core/application.hpp`, `src/core/application.cpp`.
+
+- Search matches application IDs, names and descriptions.
+- Matching is case-insensitive; an empty query returns the catalogue.
+- Results preserve the registered application metadata and compatibility status.
+
+This is a portable search primitive, not a graphical Start menu, Spotlight UI or OS process launcher.
+
 ## Notification Hub
 
 Source: `src/core/notification.hpp`, `src/core/notification.cpp`.
