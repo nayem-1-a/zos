@@ -1,0 +1,40 @@
+# ZOS Portable Core Services
+
+This document describes the current portable C++17 service prototypes. They are policy and schema components, not native OS integrations.
+
+## Notification Hub
+
+Source: `src/core/notification.hpp`, `src/core/notification.cpp`.
+
+- Channels are scoped to an application ID.
+- Apps are denied notification posting by default.
+- The app policy can be granted or revoked explicitly.
+- Individual channels can be enabled or disabled.
+- Notifications can be listed per app and dismissed by ID.
+- Unknown app/channel IDs and invalid identifiers are rejected.
+
+The hub does not display native system notifications or enforce host operating-system permissions. Linux, Windows, Android and Apple notification adapters must be implemented and tested separately.
+
+## Settings Store
+
+Source: `src/core/settings.hpp`, `src/core/settings.cpp`.
+
+- Each store carries a non-zero schema version.
+- Definitions have a stable key, type, default and optional integer bounds.
+- Boolean values accept only `true` or `false`.
+- Integer values are parsed strictly and checked against configured bounds.
+- Text values reject embedded NUL bytes.
+- Unknown keys and duplicate definitions are rejected.
+- Values can be read, listed and reset to defaults.
+
+The current store is in-memory. Persistence, migration between schema versions, encryption, synchronization and GUI settings pages are not implemented.
+
+## Platform identity
+
+The core platform identity enum distinguishes Linux, Windows, Android, iOS and macOS. This is a classification model, not an application compatibility claim. Linux is the native prototype target; other runtimes remain unavailable or experimental until a named adapter and reproducible tests prove support.
+
+Zorin-like and Winux-like are Linux desktop experience profiles, not additional kernel/platform identities.
+
+## Tests
+
+CTest registers dedicated `notifications` and `settings` suites, alongside existing core, hardware, service and permission tests. A successful build/test run on each supported CI runner is required before these latest additions are considered verified.
